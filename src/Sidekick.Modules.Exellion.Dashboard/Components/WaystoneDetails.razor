@@ -1,0 +1,44 @@
+<div class="flex flex-wrap gap-x-8 gap-y-2">
+    <dl class="grid grid-cols-[auto_auto] gap-x-4 text-sm">
+        @foreach (var (label, value) in Stats)
+        {
+            <dt class="text-stone-500">@label</dt>
+            <dd class="tabular-nums">@value</dd>
+        }
+    </dl>
+    @if (Waystone.Modifiers.Count > 0)
+    {
+        <ul class="min-w-0 flex-1">
+            @foreach (var modifier in Waystone.Modifiers)
+            {
+                <li class="text-blue-200">@MapRunFormat.ModifierText(modifier)</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-stone-500">@Resources.No_Modifiers</p>
+    }
+</div>
+
+@inject IStringLocalizer<DashboardResources> Resources
+
+@code {
+
+    [Parameter]
+    public required Waystone Waystone { get; set; }
+
+    private IEnumerable<(string Label, string Value)> Stats
+    {
+        get
+        {
+            yield return (Resources.Monster_Level, Waystone.MonsterLevel.ToString());
+            if (Waystone.ItemRarity is { } itemRarity) yield return (Resources.Item_Rarity, MapRunFormat.Bonus(itemRarity));
+            if (Waystone.PackSize is { } packSize) yield return (Resources.Pack_Size, MapRunFormat.Bonus(packSize));
+            if (Waystone.MonsterRarity is { } monsterRarity) yield return (Resources.Monster_Rarity, MapRunFormat.Bonus(monsterRarity));
+            if (Waystone.DropChance is { } dropChance) yield return (Resources.Waystone_Drop_Chance, MapRunFormat.Bonus(dropChance));
+            if (Waystone.Revives is { } revives) yield return (Resources.Revives, revives.ToString());
+        }
+    }
+
+}

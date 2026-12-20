@@ -1,0 +1,104 @@
+<section class="rounded bg-stone-900 p-4">
+    <h2 class="mb-3 text-stone-400">@Resources.Recent_Runs</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left tabular-nums">
+            <thead class="text-sm text-stone-500">
+            <tr>
+                <th class="py-1 pr-4 font-normal">@Resources.Started</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Map</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Area_Level</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Waystone</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Loot</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Time</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Portals</th>
+                <th class="py-1 pr-4 font-normal">@Resources.Deaths</th>
+                <th class="py-1 font-normal">@Resources.Side_Areas</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var dashboardRun in Runs)
+            {
+                var run = dashboardRun.Run;
+                var isExpanded = expandedRunIds.Contains(run.Id);
+                <tr @key="run.Id" class="border-t border-stone-800 @(run.Finished ? "" : "text-yellow-300")">
+                    <td class="whitespace-nowrap py-1 pr-4 text-stone-400">
+                        @if (dashboardRun.HasDetails)
+                        {
+                            <button class="flex items-center gap-2" aria-expanded="@(isExpanded ? "true" : "false")" @onclick="() => ToggleDetails(run.Id)">
+                                <Icon Svg="@Lucide.ChevronRight" Size="UiIconSize.Small" Class="@(isExpanded ? "transition-transform rotate-90" : "transition-transform")"/>
+                                @MapRunFormat.StartedAt(run.StartedAt, TimeProvider.LocalTimeZone)
+                            </button>
+                        }
+                        else
+                        {
+                            <span class="pl-5">@MapRunFormat.StartedAt(run.StartedAt, TimeProvider.LocalTimeZone)</span>
+                        }
+                    </td>
+                    <td class="whitespace-nowrap py-1 pr-4">@MapRunFormat.MapName(run.AreaId)</td>
+                    <td class="py-1 pr-4">@run.AreaLevel</td>
+                    <td class="py-1 pr-4">
+                        <WaystoneCell Waystone="dashboardRun.Waystone"/>
+                    </td>
+                    <td class="whitespace-nowrap py-1 pr-4">
+                        @if (dashboardRun.Loot.Count > 0)
+                        {
+                            <span class="text-yellow-300">@LootValue.Format(LootValue.RunDivines(dashboardRun), LootValue.LatestCurrency([dashboardRun]))</span>
+                            <span class="block text-sm text-stone-500">@ItemCount(dashboardRun.Loot.Count)</span>
+                        }
+                        else
+                        {
+                            <span class="text-stone-600">@Resources.No_Loot</span>
+                        }
+                    </td>
+                    <td class="py-1 pr-4">@MapRunFormat.Duration(run.ActiveMs)</td>
+                    <td class="py-1 pr-4">@run.Entries</td>
+                    <td class="py-1 pr-4 @(run.Deaths > 0 ? "text-red-400" : "")">@run.Deaths</td>
+                    <td class="py-1 text-stone-400">@string.Join(", ", run.SideAreas.Select(MapRunFormat.MapName))</td>
+                </tr>
+                @if (isExpanded)
+                {
+                    <tr @key="run.Id + DetailsKeySuffix">
+                        <td colspan="@ColumnCount" class="bg-stone-800">
+                            <div class="flex flex-wrap gap-x-8 gap-y-2 px-4 py-2">
+                                @if (dashboardRun.Waystone != null)
+                                {
+                                    <WaystoneDetails Waystone="dashboardRun.Waystone"/>
+                                }
+                                @if (dashboardRun.Loot.Count > 0)
+                                {
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="mb-1 text-sm text-stone-500">@Resources.Loot</h3>
+                                        <LootList Loot="dashboardRun.Loot"/>
+                                    </div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@inject IStringLocalizer<DashboardResources> Resources
+@inject TimeProvider TimeProvider
+
+@code {
+
+    private const int ColumnCount = 9;
+    private const string DetailsKeySuffix = "-details";
+
+    [Parameter]
+    public required IReadOnlyList<DashboardRun> Runs { get; set; }
+
+    private readonly HashSet<string> expandedRunIds = [];
+
+    private void ToggleDetails(string runId)
+    {
+        if (!expandedRunIds.Remove(runId)) expandedRunIds.Add(runId);
+    }
+
+    private string ItemCount(int count) => count == 1 ? Resources.Item_Count_One(count) : Resources.Item_Count_Other(count);
+
+}

@@ -66,6 +66,7 @@
       <BuildType Solution="Linux-Release|Any CPU" Project="Debug" />
     </Project>
     <Project Path="src/Sidekick.Modules.Chat/Sidekick.Modules.Chat.csproj" />
+    <Project Path="src/Sidekick.Modules.Exellion.Dashboard/Sidekick.Modules.Exellion.Dashboard.csproj" />
     <Project Path="src/Sidekick.Modules.Exellion.MapRuns/Sidekick.Modules.Exellion.MapRuns.csproj" />
     <Project Path="src/Sidekick.Modules.Exellion.UpgradeCheck/Sidekick.Modules.Exellion.UpgradeCheck.csproj" />
     <Project Path="src/Sidekick.Modules.Development/Sidekick.Modules.Development.csproj">
@@ -99,6 +100,7 @@
       <BuildType Solution="Linux-Release|Any CPU" Project="Debug" />
     </Project>
     <Project Path="tests/Sidekick.Localization.Generators.Tests/Sidekick.Localization.Generators.Tests.csproj" />
+    <Project Path="tests/Sidekick.Modules.Exellion.Dashboard.Tests/Sidekick.Modules.Exellion.Dashboard.Tests.csproj" />
     <Project Path="tests/Sidekick.Modules.Exellion.MapRuns.Tests/Sidekick.Modules.Exellion.MapRuns.Tests.csproj" />
     <Project Path="tests/Sidekick.Modules.Exellion.Testing/Sidekick.Modules.Exellion.Testing.csproj" />
     <Project Path="tests/Sidekick.Modules.Exellion.UpgradeCheck.Tests/Sidekick.Modules.Exellion.UpgradeCheck.Tests.csproj" />

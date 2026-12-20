@@ -1,0 +1,38 @@
+@if (Waystone == null)
+{
+    <span class="text-stone-600">@Resources.Not_Checked</span>
+}
+else
+{
+    <span>
+        <span class="flex gap-1">
+            <span>@Resources.Waystone_Tier(Waystone.Tier)</span>
+            <span class="@RarityClass">@Waystone.Rarity</span>
+            @if (Waystone.IsCorrupted)
+            {
+                <span class="text-red-400">@Resources.Corrupted</span>
+            }
+        </span>
+        <span class="block text-sm text-stone-500">@Details</span>
+    </span>
+}
+
+@inject IStringLocalizer<DashboardResources> Resources
+
+@code {
+
+    [Parameter]
+    public Waystone? Waystone { get; set; }
+
+    private string RarityClass => Waystone?.Rarity switch
+    {
+        "Rare" => "text-yellow-300",
+        "Magic" => "text-blue-300",
+        _ => "text-stone-300",
+    };
+
+    private string Details => string.Join(
+        ", ",
+        new[] { Resources.Modifier_Count(Waystone!.Modifiers.Count), MapRunFormat.BonusSummary(Waystone) }.Where(part => part.Length > 0));
+
+}

@@ -1,0 +1,68 @@
+@page "/dashboard"
+@using Sidekick.Modules.Exellion.MapRuns.Settings
+@implements IDisposable
+
+<main class="mx-auto flex max-w-6xl flex-col gap-4 p-4 text-stone-200">
+    <Heading1>@Resources.Title</Heading1>
+
+    @if (runsNewestFirst == null)
+    {
+        <ProgressSpinner/>
+    }
+    else if (runsNewestFirst.Count == 0)
+    {
+        <TextBase Class="text-stone-400">@Resources.No_Runs</TextBase>
+    }
+    else
+    {
+        <RunSummary Title="@Resources.Today" Runs="RunsToday()"/>
+        <RunSummary Title="@Resources.All_Time" Runs="runsNewestFirst"/>
+        <RunHistoryTable Runs="runsNewestFirst.Take(RecentRunCount).ToList()"/>
+    }
+
+    <section class="rounded bg-stone-900 p-4">
+        <h2 class="mb-3 text-stone-400">@Resources.Client_Log</h2>
+        <ClientLogImporter/>
+    </section>
+</main>
+
+@inject MapRunStore Store
+@inject TimeProvider TimeProvider
+@inject IStringLocalizer<DashboardResources> Resources
+
+@code {
+
+    private const int RecentRunCount = 50;
+
+    private readonly Dictionary<string, DashboardRun> runsById = [];
+    private List<DashboardRun>? runsNewestFirst;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Store.RunsRecorded += OnRunsRecorded;
+        var storedRuns = await Task.Run(Store.ReadAll);
+
+        // A run recorded while the file was being read is newer than its stored line.
+        foreach (var run in storedRuns) runsById.TryAdd(run.Id, DashboardRun.From(run));
+        SortRuns();
+    }
+
+    private void OnRunsRecorded(IReadOnlyList<MapRun> recordedRuns) => InvokeAsync(() =>
+    {
+        foreach (var run in recordedRuns) runsById[run.Id] = DashboardRun.From(run);
+        if (runsNewestFirst != null) SortRuns();
+        StateHasChanged();
+    });
+
+    private void SortRuns() => runsNewestFirst = runsById.Values.OrderByDescending(run => run.Run.StartedAt).ToList();
+
+    private List<DashboardRun> RunsToday()
+    {
+        var localNow = TimeProvider.GetLocalNow();
+        var startOfToday = new DateTimeOffset(localNow.Date, TimeProvider.LocalTimeZone.GetUtcOffset(localNow.Date)).ToUnixTimeMilliseconds();
+        return runsNewestFirst!.Where(run => run.Run.StartedAt >= startOfToday).ToList();
+    }
+
+    public void Dispose() => Store.RunsRecorded -= OnRunsRecorded;
+
+}

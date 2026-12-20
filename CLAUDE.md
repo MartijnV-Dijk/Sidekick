@@ -11,7 +11,7 @@ Sidekick's own conventions are in `AGENTS.md` and apply here too.
 - `src/Sidekick.*`: Sidekick's projects, see `AGENTS.md`. Change them only through the seams listed below.
 - `src/Sidekick.Modules.Exellion.*`: one project per Exellion feature, each with its own `StartupExtensions.cs`, pages and localization.
 - `tests/Sidekick.Modules.Exellion.*.Tests`: their tests.
-- `tests/Sidekick.Modules.Exellion.Testing`: bUnit helpers the Exellion test projects share (`ComponentTestContext`, `Query`, `ReadableText`).
+- `tests/Sidekick.Modules.Exellion.Testing`: helpers the Exellion test projects share (`ComponentTestContext`, `Query`, `ReadableText`, `TemporaryFolder`).
 - `pob/`: headless Path of Building worker (`worker.lua`) and its setup script, copied unchanged from Exellion. Read `pob/README.md` before touching it.
 
 ## Upstream files this fork changes
@@ -21,10 +21,11 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 - `LICENSE`: the fork's copyright line.
 - `Sidekick.slnx`: the Exellion projects and their tests.
 - `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
-- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs).
+- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard).
 - `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: a reference to the upgrade check module.
 - `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay.
 - `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check and map runs settings. Plain English text, since Sidekick's shared strings would need upstream translations.
+- `src/Sidekick.Avalonia/App.axaml.cs`: the "Map run dashboard" tray item, which opens `/dashboard` in the default browser. Plain English text, like the settings links.
 
 ## Rules of the game
 
@@ -49,6 +50,7 @@ Sidekick's own hotkeys that send more keys (chat commands, Find items, regex hot
 - Path of Building lives in `pob/` at the repo root; `PobDirectory` finds it by walking up from the running executable. Upgrade check tests that start the real worker skip themselves until `node pob/setup.mjs` has run.
 - An installed Sidekick listens to the same hotkeys and takes port 5000, so the dev build moves to 5001 and both answer Ctrl+D. Exit the installed one from the tray before testing in game.
 - bUnit's `Find` and `FindAll` fail to load with the AngleSharp version `Directory.Packages.props` pins for a security fix. Component tests use `Query` and `QueryAll` from `RenderedMarkup` instead.
+- Blazor drops the whitespace between elements written on separate lines, so two inline spans render with no space between them. Space them with a margin or a flex gap.
 - The UI build needs Node and npm on Windows.
 - Closing the desktop window only hides it in the tray. Exit Sidekick from the tray before building, or the build fails on locked files.
 - The working tree uses CRLF (`core.autocrlf`). Scripted text replacements must normalise `\r\n` first.

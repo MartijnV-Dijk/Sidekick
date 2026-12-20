@@ -14,7 +14,10 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
     private const int MaxLinesPerRunBeforeCompacting = 3;
     private const byte Newline = (byte)'\n';
 
-    internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    /// <summary>
+    /// The JSON Exellion writes: camelCase, and characters like apostrophes left unescaped.
+    /// </summary>
+    public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
@@ -29,8 +32,27 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
         "apt-data",
         "map-runs.ndjson");
 
+    /// <summary>
+    /// Raised on the recording thread after runs changed, with each run as it is now stored, so a page shows them
+    /// without reading the file again.
+    /// </summary>
+    public event Action<IReadOnlyList<MapRun>>? RunsRecorded;
+
+    /// <summary>
+    /// Every run in its latest version, including what Exellion appended since the last read.
+    /// </summary>
+    public IReadOnlyList<MapRun> ReadAll()
+    {
+        lock (gate)
+        {
+            ReadNewLines();
+            return serializedRunById.Values.Select(line => JsonSerializer.Deserialize<MapRun>(line, JsonOptions)!).ToList();
+        }
+    }
+
     public void Record(IEnumerable<MapRun> runs)
     {
+        var recorded = new List<MapRun>();
         lock (gate)
         {
             ReadNewLines();
@@ -45,10 +67,13 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
 
                 serializedRunById[run.Id] = serialized;
                 newLines.Append(serialized).Append('\n');
+                recorded.Add(run);
             }
 
             if (newLines.Length > 0) Append(newLines.ToString());
         }
+
+        if (recorded.Count > 0) RunsRecorded?.Invoke(recorded);
     }
 
     /// <summary>

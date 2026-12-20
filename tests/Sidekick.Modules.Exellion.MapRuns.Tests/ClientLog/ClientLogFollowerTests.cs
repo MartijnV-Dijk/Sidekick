@@ -5,6 +5,7 @@ using Sidekick.Common.Settings;
 using Sidekick.Game;
 using Sidekick.Modules.Exellion.MapRuns.ClientLog;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
+using Sidekick.Modules.Exellion.Testing;
 using Xunit;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Tests.ClientLog;
