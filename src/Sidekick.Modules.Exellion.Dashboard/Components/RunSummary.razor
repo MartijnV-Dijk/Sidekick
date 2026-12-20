@@ -1,0 +1,45 @@
+<section class="rounded bg-stone-900 p-4">
+    <h2 class="mb-3 text-stone-400">@Title</h2>
+    <dl class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        @foreach (var (label, value) in stats)
+        {
+            <div>
+                <dt class="text-sm text-stone-500">@label</dt>
+                <dd class="text-2xl tabular-nums text-stone-100">@value</dd>
+            </div>
+        }
+    </dl>
+</section>
+
+@inject IStringLocalizer<DashboardResources> Resources
+
+@code {
+
+    private const string NoValue = "–";
+
+    [Parameter]
+    public required string Title { get; set; }
+
+    [Parameter]
+    public required IReadOnlyList<DashboardRun> Runs { get; set; }
+
+    private List<(string Label, string Value)> stats = [];
+
+    protected override void OnParametersSet()
+    {
+        var totalActiveMs = Runs.Sum(run => run.Run.ActiveMs);
+        var averageMs = Runs.Count > 0 ? (double)totalActiveMs / Runs.Count : 0;
+        var currency = LootValue.LatestCurrency(Runs);
+        var perHour = LootValue.DivinesPerHour(Runs);
+        stats =
+        [
+            (Resources.Maps_Run, Runs.Count.ToString()),
+            (Resources.Time_In_Maps, MapRunFormat.Duration(totalActiveMs)),
+            (Resources.Average_Run, MapRunFormat.Duration(averageMs)),
+            (Resources.Deaths, Runs.Sum(run => run.Run.Deaths).ToString()),
+            (Resources.Loot_Value, perHour == null ? NoValue : LootValue.Format(Runs.Sum(LootValue.RunDivines), currency)),
+            (Resources.Loot_Per_Hour, perHour == null ? NoValue : LootValue.Format(perHour.Value, currency)),
+        ];
+    }
+
+}

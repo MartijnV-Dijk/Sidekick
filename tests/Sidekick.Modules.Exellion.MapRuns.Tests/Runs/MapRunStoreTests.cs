@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
+using Sidekick.Modules.Exellion.Testing;
 using Xunit;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Tests.Runs;
@@ -115,5 +116,65 @@ public sealed class MapRunStoreTests : IDisposable
         store.Record([Channel()]);
 
         Assert.Contains("\"waystone\":", Lines()[^1]);
+    }
+
+    [Fact]
+    public void ReadsTheLatestVersionOfEveryRun()
+    {
+        File.WriteAllText(filePath, ExellionLineWithWaystoneAndLoot + "\n" + ExellionLine + "\n");
+        store.Record([Marrow()]);
+
+        var runs = store.ReadAll();
+
+        Assert.Equal(["MapChannel", "MapMarrow"], runs.Select(run => run.AreaId));
+        Assert.True(runs[0].Finished);
+    }
+
+    [Fact]
+    public void ReadsRunsExellionAppendedSinceTheLastRead()
+    {
+        store.Record([Marrow()]);
+        File.AppendAllText(filePath, ExellionLine + "\n");
+
+        var runs = store.ReadAll();
+
+        Assert.Contains(runs, run => run.AreaId == "MapChannel");
+    }
+
+    [Fact]
+    public void TellsWhichRunsChanged()
+    {
+        File.WriteAllText(filePath, ExellionLine + "\n");
+        var recordings = new List<IReadOnlyList<MapRun>>();
+        store.RunsRecorded += recordings.Add;
+
+        store.Record([Channel(), Marrow()]);
+
+        var recorded = Assert.Single(recordings);
+        Assert.Equal(["MapMarrow"], recorded.Select(run => run.AreaId));
+    }
+
+    [Fact]
+    public void TellsTheChangedRunWithTheWaystoneItKept()
+    {
+        File.WriteAllText(filePath, ExellionLineWithWaystoneAndLoot + "\n");
+        var recordings = new List<IReadOnlyList<MapRun>>();
+        store.RunsRecorded += recordings.Add;
+
+        store.Record([Channel()]);
+
+        Assert.NotNull(Assert.Single(Assert.Single(recordings)).Waystone);
+    }
+
+    [Fact]
+    public void StaysQuietWhenNoRunChanged()
+    {
+        File.WriteAllText(filePath, ExellionLine + "\n");
+        var recordings = new List<IReadOnlyList<MapRun>>();
+        store.RunsRecorded += recordings.Add;
+
+        store.Record([Channel()]);
+
+        Assert.Empty(recordings);
     }
 }

@@ -218,6 +218,7 @@ public partial class App : Application
                 titleItem,
                 new NativeMenuItemSeparator(),
                 homeItem,
+                new NativeMenuItem("Map run dashboard") { Command = new SimpleCommand(() => RequiredServerAppHost.Application.Services.GetRequiredService<IBrowserProvider>().OpenUri(new Uri(new Uri(RequiredServerAppHost.Application.Urls.First()), "dashboard"))) },
                 openWebsiteItem,
                 new NativeMenuItemSeparator(),
                 exitItem,

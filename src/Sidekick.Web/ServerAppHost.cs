@@ -22,6 +22,7 @@ using Sidekick.Game.Providers;
 using Sidekick.Modules.About;
 using Sidekick.Modules.Chat;
 using Sidekick.Modules.Development;
+using Sidekick.Modules.Exellion.Dashboard;
 using Sidekick.Modules.Exellion.MapRuns;
 using Sidekick.Modules.Exellion.UpgradeCheck;
 using Sidekick.Modules.General;
@@ -132,6 +133,7 @@ public class ServerAppHost(SidekickApplicationType applicationType) : IDisposabl
             .AddSidekickWealth()
             .AddSidekickExellionUpgradeCheck()
             .AddSidekickExellionMapRuns()
+            .AddSidekickExellionDashboard()
 
             // Platform needs to be at the end
             .AddSidekickCommonPlatform();
