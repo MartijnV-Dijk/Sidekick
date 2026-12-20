@@ -1,0 +1,74 @@
+# Sidekick, with Exellion's features
+
+A fork of [Sidekick](https://github.com/Sidekick-Poe/Sidekick) (MIT, C#, Avalonia windows hosting a Blazor UI) that adds the features of Exellion, the user's earlier Path of Exile 2 overlay: the Path of Building upgrade check, map run recording with waystones and loot, a second-monitor dashboard and price tags pinned on hovered items. The fork keeps merging Sidekick's updates, so Exellion code lives in its own projects and upstream files change as little as possible. The app keeps Sidekick's name. The user builds it vibe-coding style and tests every change in game; a friend still runs Exellion's released build until this fork does everything Exellion does.
+
+Exellion's code is in `C:\Users\marti\GameDev\poe2-overlay`. Read its source when porting a feature; each port issue names the files.
+
+Sidekick's own conventions are in `AGENTS.md` and apply here too.
+
+## Layout
+
+- `src/Sidekick.*`: Sidekick's projects, see `AGENTS.md`. Change them only through the seams listed below.
+- `src/Sidekick.Modules.Exellion.*`: one project per Exellion feature, each with its own `StartupExtensions.cs`, pages and localization.
+- `tests/Sidekick.Modules.Exellion.*.Tests`: their tests.
+- `pob/`: headless Path of Building worker (`worker.lua`) and its setup script, copied unchanged from Exellion. Read `pob/README.md` before touching it.
+
+## Upstream files this fork changes
+
+Every upstream merge can conflict here and nowhere else. Keep each change to a line or two, and add a line to this list whenever another upstream file has to change.
+
+- `LICENSE`: the fork's copyright line.
+
+## Rules of the game
+
+GGG allows overlays that only read and display. Every Exellion feature keeps to this:
+
+- One game action per key press: an Exellion hotkey sends exactly one Ctrl+C to the game, nothing more.
+- Read the clipboard and `Client.txt`, nothing else from the game: no screen reading, no memory reading, no automatic hovering.
+- poe.ninja about once an hour per overview, with an identifying User-Agent. Sidekick's poe.ninja client already caches each overview for an hour and sends `Sidekick`; reuse it rather than adding a second client.
+
+Sidekick's own hotkeys that send more keys (chat commands, Find items, regex hotkeys, Ctrl+wheel stash tabs, the screenshot mouse wiggle) stay as upstream has them. The user decided this; don't turn them off or copy their pattern into Exellion features.
+
+## Gotchas
+
+- `gh` in a fork targets the parent repo by default. Always pass `--repo MartijnV-Dijk/Sidekick` to `gh pr create` and `gh issue`, or a PR lands on Sidekick-Poe.
+- The updater (Velopack, `Sidekick.Modules.Updater/AutoUpdater.cs`) and `.github/workflows/release.yml` still point at Sidekick-Poe's releases. Repoint both before any release (issue #10), or installs update into upstream Sidekick.
+- Same name, same data: settings and the database live in `%APPDATA%\sidekick`, shared with any real Sidekick install on the same PC.
+- Exellion's run history is `%APPDATA%\exellion\apt-data\map-runs.ndjson`. The port reads and writes that same file in the same `MapRun` shape, so history keeps working and both apps can run side by side during the port.
+- Warnings are errors (`Directory.Build.props`). Package versions live only in `Directory.Packages.props`.
+- Every `.resx` needs `fr` and `ko` translations, the localization generator checks it.
+- The UI build needs Node and npm on Windows.
+- Closing the desktop window only hides it in the tray. Exit Sidekick from the tray before building, or the build fails on locked files.
+- The working tree uses CRLF (`core.autocrlf`). Scripted text replacements must normalise `\r\n` first.
+
+## Commands
+
+```powershell
+dotnet build Sidekick.slnx
+dotnet test Sidekick.slnx
+dotnet run --project src/Sidekick.Avalonia
+node pob/setup.mjs
+```
+
+`node pob/setup.mjs` runs once per clone and after a PoB version bump, see `pob/README.md`.
+
+## Taking upstream updates
+
+```powershell
+git fetch upstream
+git switch -c upstream-sync main
+git merge upstream/main
+```
+
+Resolve conflicts in the files listed above, build, run the tests, then open a PR like any other change.
+
+## Workflow
+
+1. Work from a GitHub issue (`gh issue list --repo MartijnV-Dijk/Sidekick`), one issue per branch named `feature/<issue#>`.
+2. Write tests with the change: xUnit and Moq like upstream, and bUnit for Blazor components, one test file per component.
+3. Before committing, build the solution and run the tests, all green.
+4. Push the branch, open a PR on the fork ending in `Closes #<issue#>`, and tell the user what to try in game. Merge after the user confirms it works.
+
+## Releasing
+
+Release only when the user asks, and only after issue #10 repointed the updater to this fork.
