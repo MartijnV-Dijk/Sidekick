@@ -3,6 +3,7 @@ using Sidekick.Common.Platform;
 using Sidekick.Common.Settings;
 using Sidekick.Game;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
+using Sidekick.Modules.Exellion.MapRuns.Tablets;
 
 namespace Sidekick.Modules.Exellion.MapRuns.ClientLog;
 
@@ -64,6 +65,9 @@ public sealed class ClientLogFollower(
 
     public void RememberCheckedWaystone(Waystone waystone) =>
         recorder.RememberCheckedWaystone(waystone, timeProvider.GetUtcNow().ToUnixTimeMilliseconds());
+
+    public void RememberCheckedTablet(CheckedTablet checkedTablet) =>
+        recorder.RememberCheckedTablet(checkedTablet, timeProvider.GetUtcNow().ToUnixTimeMilliseconds());
 
     internal async Task ReadNewLinesAsync(CancellationToken cancellationToken)
     {

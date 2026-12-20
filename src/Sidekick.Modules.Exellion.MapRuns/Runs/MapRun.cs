@@ -41,4 +41,11 @@ public sealed record MapRun
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JsonElement? Loot { get; init; }
+
+    /// <summary>
+    /// Not part of Exellion's run, so <see cref="MapRunStore"/> keeps it in a file of its own. Null for a run opened
+    /// without tablets.
+    /// </summary>
+    [JsonIgnore]
+    public IReadOnlyList<Tablet>? Tablets { get; init; }
 }

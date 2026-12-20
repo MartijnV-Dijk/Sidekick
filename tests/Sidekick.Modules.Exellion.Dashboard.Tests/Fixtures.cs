@@ -26,6 +26,20 @@ internal static class Fixtures
         ],
     };
 
+    public static Tablet BreachTablet { get; } = new()
+    {
+        Name = "Mythic Anthem",
+        Type = "Breach Tablet",
+        Rarity = "Rare",
+        Modifiers =
+        [
+            new WaystoneModifier("Map contains # additional Rare Chests", 3),
+            new WaystoneModifier("Map contains an additional Shrine", null),
+        ],
+    };
+
+    public static Tablet IrradiatedTablet { get; } = new() { Type = "Irradiated Tablet", Rarity = "Magic", Modifiers = [] };
+
     public static MapRun MapRun(string id = "run", long? startedAt = null)
     {
         var started = startedAt ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

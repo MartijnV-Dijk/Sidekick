@@ -1,17 +1,19 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Sidekick.Modules.Exellion.MapRuns.ClientLog;
+using Sidekick.Modules.Exellion.MapRuns.Tablets;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Runs;
 
 /// <summary>
 /// Turns Client.txt events into map runs, a port of Exellion's run recorder: one run per map instance (area and
 /// seed), with the time spent in the map and its side areas, paused while AFK. A waystone checked shortly before goes
-/// to the next run at its monster level, or one level above it.
+/// to the next run at its monster level, or one level above it. Checked tablets go on every next run until their uses
+/// run out.
 /// </summary>
 public sealed partial class RunRecorder
 {
-    private const long WaystoneMatchWindow = 30 * 60_000;
+    private const long CheckMatchWindow = 30 * 60_000;
 
     /// <summary>
     /// Client.txt has whole seconds, so a map entered right after the check can be logged up to a second before it.
@@ -26,6 +28,8 @@ public sealed partial class RunRecorder
 
     private sealed record CheckedWaystone(Waystone Waystone, long CheckedAt);
 
+    private sealed record RememberedTablet(Tablet Tablet, int UsesLeft, long CheckedAt);
+
     private enum Location
     {
         Map,
@@ -34,13 +38,21 @@ public sealed partial class RunRecorder
     }
 
     private MapRun? currentRun;
-    private Location location = Location.Elsewhere;
+
+    /// <summary>
+    /// Read by the price check to tell a tablet looted in a map from one about to go into the map device.
+    /// </summary>
+    private volatile Location location = Location.Elsewhere;
     private long enteredAt;
     private long lastEventAt;
     private bool isAfk;
     private string? character;
     private CheckedWaystone? checkedWaystone;
     private readonly Lock checkedWaystoneGate = new();
+    private List<RememberedTablet> tabletsCheckedSinceLastMap = [];
+    private List<RememberedTablet> tabletsInMapDevice = [];
+    private long mapDeviceLastUsedAt = long.MinValue;
+    private readonly Lock tabletsGate = new();
 
     /// <summary>
     /// Called from the price check, on another thread than the log reading.
@@ -51,6 +63,22 @@ public sealed partial class RunRecorder
         lock (checkedWaystoneGate)
         {
             checkedWaystone = new CheckedWaystone(waystone, checkedAt);
+        }
+    }
+
+    /// <summary>
+    /// Called from the price check, on another thread than the log reading. Checking the same tablet again only
+    /// updates its uses.
+    /// </summary>
+    /// <param name="checkedAt">Unix milliseconds.</param>
+    public void RememberCheckedTablet(CheckedTablet checkedTablet, long checkedAt)
+    {
+        if (location != Location.Elsewhere) return;
+
+        lock (tabletsGate)
+        {
+            tabletsCheckedSinceLastMap.RemoveAll(remembered => remembered.Tablet.IsSameTabletAs(checkedTablet.Tablet));
+            tabletsCheckedSinceLastMap.Add(new RememberedTablet(checkedTablet.Tablet, checkedTablet.UsesRemaining, checkedAt));
         }
     }
 
@@ -180,7 +208,7 @@ public sealed partial class RunRecorder
             if (checkedWaystone == null) return null;
 
             var sinceCheck = zone.Timestamp - checkedWaystone.CheckedAt;
-            var isRecentEnough = sinceCheck >= -LogTimestampPrecision && sinceCheck <= WaystoneMatchWindow;
+            var isRecentEnough = sinceCheck >= -LogTimestampPrecision && sinceCheck <= CheckMatchWindow;
             var levelsAboveWaystone = zone.AreaLevel - checkedWaystone.Waystone.MonsterLevel;
             if (!isRecentEnough || levelsAboveWaystone is < 0 or > IrradiatedLevels) return null;
 
@@ -190,10 +218,47 @@ public sealed partial class RunRecorder
         }
     }
 
+    /// <summary>
+    /// Tablets checked shortly before the map are the ones just put into the map device, so they replace the tablets
+    /// remembered from earlier maps. Otherwise the tablets still in the device go in again, each using up one use. A
+    /// map at or before the device's last use is replayed from the log, and gets no tablets and uses none.
+    /// </summary>
+    private IReadOnlyList<Tablet>? TakeTabletsFor(ZoneLoaded zone)
+    {
+        lock (tabletsGate)
+        {
+            tabletsCheckedSinceLastMap.RemoveAll(remembered => zone.Timestamp - remembered.CheckedAt > CheckMatchWindow);
+            var checkedBeforeMap = tabletsCheckedSinceLastMap
+                .Where(remembered => zone.Timestamp - remembered.CheckedAt >= -LogTimestampPrecision)
+                .ToList();
+
+            if (checkedBeforeMap.Count > 0)
+            {
+                tabletsInMapDevice = checkedBeforeMap;
+                tabletsCheckedSinceLastMap = tabletsCheckedSinceLastMap.Except(checkedBeforeMap).ToList();
+            }
+            else if (zone.Timestamp <= mapDeviceLastUsedAt)
+            {
+                return null;
+            }
+
+            if (tabletsInMapDevice.Count == 0) return null;
+
+            mapDeviceLastUsedAt = zone.Timestamp;
+            var tablets = tabletsInMapDevice.Select(remembered => remembered.Tablet).ToList();
+            tabletsInMapDevice = tabletsInMapDevice
+                .Where(remembered => remembered.UsesLeft > 1)
+                .Select(remembered => remembered with { UsesLeft = remembered.UsesLeft - 1 })
+                .ToList();
+            return tablets;
+        }
+    }
+
     private MapRun NewRun(ZoneLoaded zone) => new()
     {
         Id = string.Create(CultureInfo.InvariantCulture, $"{zone.Seed}-{zone.Timestamp}"),
         Waystone = TakeWaystoneFor(zone),
+        Tablets = TakeTabletsFor(zone),
         AreaId = zone.AreaId,
         AreaLevel = zone.AreaLevel,
         Seed = zone.Seed,
