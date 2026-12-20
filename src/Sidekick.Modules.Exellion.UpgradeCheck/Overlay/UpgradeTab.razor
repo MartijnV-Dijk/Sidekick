@@ -1,0 +1,48 @@
+@using Sidekick.Game.Parser.Items
+
+@if (EquippableItems.CanCompare(Item))
+{
+    <TabItem Id="@TabId" Text="@Text" />
+}
+
+@inject UpgradeCheckSession Session
+@inject IStringLocalizer<UpgradeCheckResources> Resources
+@implements IDisposable
+
+@code {
+
+    public const string TabId = "upgrade";
+
+    [CascadingParameter]
+    public required Item Item { get; set; }
+
+    private string Text => Session.BestVerdict switch
+    {
+        UpgradeVerdict.Upgrade => Resources.Tab_Verdict(Resources.Verdict_Upgrade),
+        UpgradeVerdict.Downgrade => Resources.Tab_Verdict(Resources.Verdict_Downgrade),
+        UpgradeVerdict.TradeOff => Resources.Tab_Verdict(Resources.Verdict_TradeOff),
+        UpgradeVerdict.NoChange => Resources.Tab_Verdict(Resources.Verdict_NoChange),
+        _ => Resources.Upgrade_Check,
+    };
+
+    protected override void OnInitialized()
+    {
+        Session.StateChanged += OnStateChanged;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (EquippableItems.CanCompare(Item))
+        {
+            await Session.CheckAsync(Item);
+        }
+    }
+
+    private void OnStateChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Session.StateChanged -= OnStateChanged;
+    }
+
+}

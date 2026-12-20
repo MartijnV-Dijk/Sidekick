@@ -1,0 +1,45 @@
+<div class="text-sm text-stone-400">
+    <p>
+        @Resources.Compared_With(Build.Name)
+        <span class="@(IsOld ? "text-yellow-500" : "")">@SavedAgo</span>
+    </p>
+    @if (Build.EquippedSinceSave.Count > 0)
+    {
+        <p>
+            @Resources.Equipped_Since_Save(EquippedSummary)
+            <ButtonLink OnClick="OnReload">@Resources.Use_Pob_File</ButtonLink>
+        </p>
+    }
+</div>
+
+@inject IStringLocalizer<UpgradeCheckResources> Resources
+@inject TimeProvider TimeProvider
+
+@code {
+
+    /// <summary>
+    /// Gear changes more often than once a day while playing, so a build file this old likely misses some of it.
+    /// </summary>
+    private static readonly TimeSpan OldAfter = TimeSpan.FromHours(24);
+
+    [Parameter]
+    public required PobBuildStatus Build { get; set; }
+
+    [Parameter]
+    public EventCallback OnReload { get; set; }
+
+    private TimeSpan Age => TimeProvider.GetUtcNow() - Build.SavedAt;
+
+    private bool IsOld => Age > OldAfter;
+
+    private string SavedAgo => Age switch
+    {
+        { TotalDays: >= 1 } => Resources.Saved_Days_Ago((int)Age.TotalDays),
+        { TotalHours: >= 1 } => Resources.Saved_Hours_Ago((int)Age.TotalHours),
+        { TotalMinutes: >= 1 } => Resources.Saved_Minutes_Ago((int)Age.TotalMinutes),
+        _ => Resources.Saved_Just_Now,
+    };
+
+    private string EquippedSummary => string.Join(", ", Build.EquippedSinceSave.Select(item => $"{item.ItemName} ({item.Slot})"));
+
+}

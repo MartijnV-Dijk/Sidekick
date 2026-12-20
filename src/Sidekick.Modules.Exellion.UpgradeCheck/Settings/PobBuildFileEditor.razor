@@ -1,0 +1,26 @@
+@using Sidekick.Common.Settings
+
+<FormInput Label="@Resources.Build_File"
+           Tooltip="@Resources.Build_File_Help"
+           Value="@BuildPath"
+           ValueChanged="SaveAsync" />
+
+@inject ISettingsService SettingsService
+@inject IStringLocalizer<UpgradeCheckResources> Resources
+
+@code {
+
+    private string? BuildPath { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        BuildPath = await SettingsService.GetStringAsync(UpgradeCheckSettingKeys.PobBuildPath);
+    }
+
+    private async Task SaveAsync(string? value)
+    {
+        BuildPath = value?.Trim().Trim('"');
+        await SettingsService.SetAsync(UpgradeCheckSettingKeys.PobBuildPath, string.IsNullOrEmpty(BuildPath) ? null : BuildPath);
+    }
+
+}

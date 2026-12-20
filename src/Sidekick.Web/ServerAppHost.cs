@@ -22,6 +22,7 @@ using Sidekick.Game.Providers;
 using Sidekick.Modules.About;
 using Sidekick.Modules.Chat;
 using Sidekick.Modules.Development;
+using Sidekick.Modules.Exellion.UpgradeCheck;
 using Sidekick.Modules.General;
 using Sidekick.Modules.Initialization;
 using Sidekick.Modules.Items;
@@ -128,6 +129,7 @@ public class ServerAppHost(SidekickApplicationType applicationType) : IDisposabl
             .AddSidekickRegexHotkeys()
             .AddSidekickUpdater()
             .AddSidekickWealth()
+            .AddSidekickExellionUpgradeCheck()
 
             // Platform needs to be at the end
             .AddSidekickCommonPlatform();
