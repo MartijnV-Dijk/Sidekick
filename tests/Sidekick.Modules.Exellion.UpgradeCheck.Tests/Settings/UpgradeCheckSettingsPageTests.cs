@@ -5,6 +5,7 @@ using Sidekick.Common.Settings;
 using Sidekick.Common.Ui.App;
 using Sidekick.Common.Ui.Menu;
 using Sidekick.Common.Ui.Navigation;
+using Sidekick.Modules.Exellion.Testing;
 using Sidekick.Modules.Exellion.UpgradeCheck.Settings;
 using Xunit;
 

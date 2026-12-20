@@ -11,6 +11,7 @@ Sidekick's own conventions are in `AGENTS.md` and apply here too.
 - `src/Sidekick.*`: Sidekick's projects, see `AGENTS.md`. Change them only through the seams listed below.
 - `src/Sidekick.Modules.Exellion.*`: one project per Exellion feature, each with its own `StartupExtensions.cs`, pages and localization.
 - `tests/Sidekick.Modules.Exellion.*.Tests`: their tests.
+- `tests/Sidekick.Modules.Exellion.Testing`: bUnit helpers the Exellion test projects share (`ComponentTestContext`, `Query`, `ReadableText`).
 - `pob/`: headless Path of Building worker (`worker.lua`) and its setup script, copied unchanged from Exellion. Read `pob/README.md` before touching it.
 
 ## Upstream files this fork changes
@@ -20,9 +21,10 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 - `LICENSE`: the fork's copyright line.
 - `Sidekick.slnx`: the Exellion projects and their tests.
 - `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
+- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs).
 - `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: a reference to the upgrade check module.
 - `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay.
-- `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the link to the upgrade check settings. Plain English text, since Sidekick's shared strings would need upstream translations.
+- `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check and map runs settings. Plain English text, since Sidekick's shared strings would need upstream translations.
 
 ## Rules of the game
 
@@ -39,7 +41,8 @@ Sidekick's own hotkeys that send more keys (chat commands, Find items, regex hot
 - `gh` in a fork targets the parent repo by default. Always pass `--repo MartijnV-Dijk/Sidekick` to `gh pr create` and `gh issue`, or a PR lands on Sidekick-Poe.
 - The updater (Velopack, `Sidekick.Modules.Updater/AutoUpdater.cs`) and `.github/workflows/release.yml` still point at Sidekick-Poe's releases. Repoint both before any release (issue #10), or installs update into upstream Sidekick.
 - Same name, same data: settings and the database live in `%APPDATA%\sidekick`, shared with any real Sidekick install on the same PC.
-- Exellion's run history is `%APPDATA%\exellion\apt-data\map-runs.ndjson`. The port reads and writes that same file in the same `MapRun` shape, so history keeps working and both apps can run side by side during the port.
+- Exellion's run history is `%APPDATA%\exellion\apt-data\map-runs.ndjson`. The port reads and writes that same file in the same `MapRun` shape, so history keeps working and both apps can run side by side during the port. `MapRunStore` rereads what Exellion appended before every write, so a waystone or loot Exellion added survives. Serialization must stay byte-identical to Exellion's `JSON.stringify` (property order, relaxed escaping); `RecordingARealLogTests` checks this against a run Exellion's own recorder produced.
+- The game only reveals where Client.txt is while it runs (`IProcessProvider.ClientLogPath`, which lists every process, so `ClientLogFollower` asks every 15 seconds). The follower saves the last path in `Exellion_ClientLogPath` so an import works with the game closed. It starts at the end of the log, like Exellion; past runs come in only through Import on the map runs settings page.
 - Warnings are errors (`Directory.Build.props`). Package versions live only in `Directory.Packages.props`.
 - Every upstream `.resx` needs `fr` and `ko` translations, the localization generator checks it. Exellion projects set `<LocalizationCultures></LocalizationCultures>` in their `.csproj` and ship English only.
 - Exellion settings use their own keys (`UpgradeCheckSettingKeys` and the like, prefixed `Exellion_`), never new entries in upstream `SettingKeys.cs`.

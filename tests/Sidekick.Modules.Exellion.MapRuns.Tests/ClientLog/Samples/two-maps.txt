@@ -1,0 +1,436 @@
+2026/12/19 15:11:50 618976812 2caa05ff [DEBUG Client 35740] Generating level 80 area "MapDeforestation" with seed 2766008150
+2026/12/19 15:11:51 618977531 f0c29e1e [INFO Client 35740] Tile hash: 2652159378
+2026/12/19 15:11:51 618977531 f0c29e36 [INFO Client 35740] Doodad hash: 2832247453
+2026/12/19 15:11:51 618977546 775ae813 [INFO Client 35740] [SCENE] Set Source [(null)]
+2026/12/19 15:11:51 618977562 775ae813 [INFO Client 35740] [SCENE] Set Source [Deforestation]
+2026/12/19 15:11:51 618977703 1a6203e5 [DEBUG Client 35740] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/19 15:11:52 618978578 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:11:54 618980734 4cba6a99 [INFO Client 35740] [LOADING SCREEN] (Deforestation) Duration = 3.97528 seconds
+2026/12/19 15:11:54 618981046 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:11:57 618983859 833064f7 [CRIT Client 35740] File Not Found: Metadata/Effects/Spells/ascendancy_classes/assassin/epk/assassin_steath_active.epk. Using fallback EPK file
+2026/12/19 15:12:01 618988187 3ef23181 [INFO Client 35740] : Courage stands tall.
+2026/12/19 15:12:03 618989750 aad37799 [WARN Client 35740] Matching object found for InstanceClientActionUpdate, but no matching action was found on object to update.
+2026/12/19 15:12:05 618991593 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_RareKillResponse_Random
+2026/12/19 15:12:06 618993265 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:07 618993500 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:07 618993734 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:07 618993937 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_AggroGeneric_Random
+2026/12/19 15:12:42 619028796 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:52 619038718 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:52 619039000 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:52 619039125 ff74622d [CRIT Client 35740] Tried to issue a MoveTo with NaN speed! Object: Metadata/Monsters/MonsterMods/VolatileRocksVolatile@80
+2026/12/19 15:12:52 619039250 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:53 619039546 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:53 619039796 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:53 619040031 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:12:53 619040296 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:13:21 619067750 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:13:21 619068046 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:13:45 619092343 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_RareKillResponse_Random
+2026/12/19 15:13:56 619102531 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:13:56 619102796 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:13:56 619103093 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:14:05 619112390 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:14:16 619122984 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:14:16 619123281 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:14:26 619133203 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:20:10 619476500 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:20:12 619479109 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:20:35 619501421 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:20:35 619501890 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:20:40 619506640 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:20:41 619508062 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:20:50 619516609 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:20:50 619517062 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:20:57 619523765 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:20:58 619524437 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:21:02 619528937 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:21:02 619529250 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:21:14 619541375 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:21:15 619542078 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:21:24 619550578 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:21:24 619550890 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:21:30 619557328 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:21:36 619563031 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:21:43 619570171 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:21:45 619572031 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:21:47 619573796 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:21:47 619574093 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:22:05 619592375 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:22:07 619593906 d80b114f [INFO Client 35740] [EShopResource] Attempting to request shop data
+2026/12/19 15:22:07 619593937 d80b15a4 [DEBUG Client 35740] [EShopResource] Loaded cached shop data from disk
+2026/12/19 15:22:22 619608609 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_AggroGeneric_Random
+2026/12/19 15:22:28 619614968 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:22:45 619632234 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:22:56 619643140 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:22:57 619644234 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:22:57 619644234 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:22:57 619644265 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:22:58 619644718 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:37:56 620543015 3ef23181 [INFO Client 35740] : AFK mode is now ON. Autoreply "This player is AFK."
+2026/12/19 15:38:40 620587312 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:38:47 620594234 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:38:50 620597062 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:38:51 620597609 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:39:00 620607062 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:39:07 620614046 3ef23181 [INFO Client 35740] : AFK mode is now OFF.
+2026/12/19 15:39:26 620632734 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:39:47 620653984 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:39:53 620659796 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:39:53 620660031 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:39:54 620661109 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:39:55 620661687 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:39:56 620662578 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:40:05 620672250 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:40:08 620674640 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:40:10 620676515 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:40:10 620677078 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:43:26 620872609 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:43:28 620874546 d80b114f [INFO Client 35740] [EShopResource] Attempting to request shop data
+2026/12/19 15:43:28 620874578 d80b15a4 [DEBUG Client 35740] [EShopResource] Loaded cached shop data from disk
+2026/12/19 15:43:33 620879796 3ef23181 [INFO Client 35740] : Restore that which was lost.
+2026/12/19 15:43:35 620882031 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_AggroGeneric_Random
+2026/12/19 15:43:47 620893625 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:43:49 620895750 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:43:49 620896156 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:44:56 620962437 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:45:07 620973937 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:45:07 620974234 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:45:08 620974484 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:45:09 620976281 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_RareKillResponse_Random
+2026/12/19 15:45:59 621026125 3ef23181 [INFO Client 35740] : Failed to apply item: Item has no space for more Mods.
+2026/12/19 15:46:10 621036906 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:47:38 621124734 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:47:45 621131546 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_SkillResponse_Random
+2026/12/19 15:48:05 621151781 977fb559 [WARN Client 35740] No NPC found for CharacterAudioEvents response: Squire_RareKillResponse_Random
+2026/12/19 15:48:09 621155437 3ef23181 [INFO Client 35740] : Failed to apply item: Target is already identified.
+2026/12/19 15:48:22 621169203 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:23 621169468 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:23 621169687 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:26 621172796 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:26 621173156 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:27 621173453 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:36 621182859 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:36 621183125 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:36 621183390 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:37 621183687 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:48:49 621195984 775ae813 [INFO Client 35740] [SCENE] Set Source [Atlas]
+2026/12/19 15:48:58 621205250 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 15:48:58 621205281 775ae813 [INFO Client 35740] [SCENE] Set Source [(null)]
+2026/12/19 15:48:58 621205296 775ae813 [INFO Client 35740] [SCENE] Set Source [Deforestation]
+2026/12/19 15:49:00 621206546 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:49:01 621207875 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:49:02 621208875 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:49:44 621251062 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:50:07 621274046 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:07 621274296 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:08 621274562 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:08 621274875 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:09 621275671 3ef23181 [INFO Client 35740] Morwyn, the Kinslayer: Argh! You defy the very Spirit itself! 
+2026/12/19 15:50:09 621275828 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:09 621276078 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:09 621276343 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:10 621276640 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:10 621276906 d5ed4db7 [WARN Client 35740] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/19 15:50:13 621279484 3ef23181 [INFO Client 35740] Morwyn, the Kinslayer: Argh... forgive me...
+2026/12/19 15:50:15 621281500 3ef23181 [INFO Client 35740] : Estazunti's Vault has been unsealed.
+2026/12/19 15:50:55 621322156 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:50:56 621322593 2d913a95 [DEBUG Client 35740] Got Instance Details from login server
+2026/12/19 15:50:56 621322656 2caa05ff [DEBUG Client 35740] Generating level 65 area "HideoutLimestone" with seed 1
+2026/12/19 15:50:56 621322687 f0c29e1e [INFO Client 35740] Tile hash: 3468914422
+2026/12/19 15:50:56 621322687 f0c29e36 [INFO Client 35740] Doodad hash: 2967058360
+2026/12/19 15:50:56 621322703 775ae813 [INFO Client 35740] [SCENE] Set Source [(null)]
+2026/12/19 15:50:56 621322703 775ae813 [INFO Client 35740] [SCENE] Set Source [Limestone Hideout]
+2026/12/19 15:50:56 621323203 1a6203e5 [DEBUG Client 35740] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/19 15:50:57 621323875 4cba6a99 [INFO Client 35740] [LOADING SCREEN] (Limestone Hideout) Duration = 1.28256 seconds
+2026/12/19 15:53:25 621472359 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:53:28 621474531 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 15:53:39 621486156 49538db7 [WARN Client 35740] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinAzmeriBrew2
+2026/12/19 15:53:39 621486156 49538db7 [WARN Client 35740] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinPrefixAttackDamage1
+2026/12/19 15:53:39 621486265 49538db7 [WARN Client 35740] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinAzmeriBrew2
+2026/12/19 15:53:39 621486265 49538db7 [WARN Client 35740] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinPrefixAttackDamage1
+2026/12/19 15:53:41 621487687 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 15:53:41 621487796 3ef23181 [INFO Client 35740] : 6 Items identified
+2026/12/19 15:53:41 621487921 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 15:53:52 621499093 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 15:54:08 621515234 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 15:54:16 621522687 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 15:54:20 621526906 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 15:54:35 621541906 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:01:27 621953921 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:01:28 621954578 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:01:41 621967578 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:01:41 621968343 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:01:42 621969000 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:01:43 621969546 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:02:42 622029218 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:02:43 622030156 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:02:49 622036078 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:02:50 622036468 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:05:59 622225843 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:06:00 622226609 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:06:12 622238640 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:06:13 622239562 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:06:19 622245421 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:06:19 622245734 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:06:27 622254000 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:06:30 622256484 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:06:31 622257718 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:06:32 622258546 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:06:43 622270406 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:06:45 622271640 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:11:06 622533359 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:11:07 622534171 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:11:08 622534640 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:11:12 622538453 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:11:21 622548031 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:11:22 622549359 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:11:23 622549500 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:11:24 622550875 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:11:38 622564515 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:11:38 622565093 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:26:08 623434859 3ef23181 [INFO Client 35740] : AFK mode is now ON. Autoreply "This player is AFK."
+2026/12/19 16:41:00 624326937 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:41:01 624327812 3ef23181 [INFO Client 35740] : AFK mode is now OFF.
+2026/12/19 16:41:01 624328265 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:41:02 624328906 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:41:04 624331281 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:41:28 624355046 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:41:30 624356453 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:41:31 624357687 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:41:32 624358453 d80b114f [INFO Client 35740] [EShopResource] Attempting to request shop data
+2026/12/19 16:41:32 624358484 d80b15a4 [DEBUG Client 35740] [EShopResource] Loaded cached shop data from disk
+2026/12/19 16:41:32 624359343 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:41:33 624359843 d80b4c2e [DEBUG Client 35740] [EShopResource] Cached retrieved shop data to disk
+2026/12/19 16:41:33 624360062 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:41:34 624360765 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:41:34 624360781 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:41:34 624360812 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:41:42 624368468 6285b0d9 [DEBUG Client 35740] [RENDER] ResizeWindow
+2026/12/19 16:41:42 624368468 6285b0b9 [DEBUG Client 35740] [RENDER] RestartSwapChain
+2026/12/19 16:41:42 624368546 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:41:42 624368593 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:41:42 624368593 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:41:44 624371375 d26c033f [WARN Client 35740] [ControlManager::SetControllerUIContextLayer] Tried to set Controller UI Context Layer with a control that already exists! ID: RevertDisplayScreen
+2026/12/19 16:41:44 624371390 6285b0d9 [DEBUG Client 35740] [RENDER] ResizeWindow
+2026/12/19 16:41:44 624371406 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3424, 1353)
+2026/12/19 16:41:45 624371437 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:41:45 624371812 6285b0b9 [DEBUG Client 35740] [RENDER] RestartSwapChain
+2026/12/19 16:41:45 624371906 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:41:45 624371921 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3424, 1353)
+2026/12/19 16:41:45 624371937 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:41:47 624373578 a38e4341 [DEBUG Client 35740] [WINDOW] Dpi Scale = 1.5
+2026/12/19 16:41:47 624374171 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(4074, 2032)
+2026/12/19 16:41:47 624374203 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:41:48 624375187 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:41:58 624384656 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:42:00 624387093 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:42:00 624387234 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:42:01 624388171 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:42:01 624388250 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:42:03 624390250 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:42:04 624391375 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:42:05 624391500 a38e4341 [DEBUG Client 35740] [WINDOW] Dpi Scale = 1
+2026/12/19 16:42:05 624391765 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(2715, 1353)
+2026/12/19 16:42:05 624391796 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:05 624392109 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1369)
+2026/12/19 16:42:05 624392140 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:07 624393937 d26c033f [WARN Client 35740] [ControlManager::SetControllerUIContextLayer] Tried to set Controller UI Context Layer with a control that already exists! ID: RevertDisplayScreen
+2026/12/19 16:42:07 624393937 6285b0d9 [DEBUG Client 35740] [RENDER] ResizeWindow
+2026/12/19 16:42:07 624393953 6285b0b9 [DEBUG Client 35740] [RENDER] RestartSwapChain
+2026/12/19 16:42:07 624393984 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:07 624394000 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:07 624394015 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:10 624396421 d26c033f [WARN Client 35740] [ControlManager::SetControllerUIContextLayer] Tried to set Controller UI Context Layer with a control that already exists! ID: RevertDisplayScreen
+2026/12/19 16:42:10 624396437 6285b0d9 [DEBUG Client 35740] [RENDER] ResizeWindow
+2026/12/19 16:42:10 624396437 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:10 624396468 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:10 624396468 6285b0b9 [DEBUG Client 35740] [RENDER] RestartSwapChain
+2026/12/19 16:42:10 624396531 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:10 624396531 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:10 624396531 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:25 624411515 6285b0d9 [DEBUG Client 35740] [RENDER] ResizeWindow
+2026/12/19 16:42:25 624411515 6285b0b9 [DEBUG Client 35740] [RENDER] RestartSwapChain
+2026/12/19 16:42:25 624411562 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:25 624411578 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:25 624411578 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:28 624414453 d26c033f [WARN Client 35740] [ControlManager::SetControllerUIContextLayer] Tried to set Controller UI Context Layer with a control that already exists! ID: OptionsPanel.save_changes_prompt
+2026/12/19 16:42:28 624414468 6285b0d9 [DEBUG Client 35740] [RENDER] ResizeWindow
+2026/12/19 16:42:28 624414468 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:28 624414484 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:28 624414484 6285b0b9 [DEBUG Client 35740] [RENDER] RestartSwapChain
+2026/12/19 16:42:28 624414515 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:28 624414531 55e62196 [DEBUG Client 35740] [D3D12] ResizeBuffers(3440, 1440)
+2026/12/19 16:42:28 624414531 3a8201ab [DEBUG Client 35740] [WINDOW] TriggerDeviceReset
+2026/12/19 16:42:32 624419015 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:43:07 624453468 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:43:10 624456578 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:43:23 624470343 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:43:25 624471531 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:43:58 624504890 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:45:02 624569234 3ef23181 [INFO Client 35740] : <colour:ancestralblue>{Omen of Greater Exaltation in your inventory has been consumed}
+2026/12/19 16:45:18 624584468 775ae813 [INFO Client 35740] [SCENE] Set Source [Act 6]
+2026/12/19 16:45:20 624586765 2d913a95 [DEBUG Client 35740] Got Instance Details from login server
+2026/12/19 16:45:20 624586828 2caa05ff [DEBUG Client 35740] Generating level 22 area "Abyss_Hub" with seed 1572546682
+2026/12/19 16:45:20 624587000 f0c29e1e [INFO Client 35740] Tile hash: 3362845086
+2026/12/19 16:45:20 624587000 f0c29e36 [INFO Client 35740] Doodad hash: 3040339683
+2026/12/19 16:45:20 624587000 775ae813 [INFO Client 35740] [SCENE] Set Source [(null)]
+2026/12/19 16:45:20 624587000 775ae813 [INFO Client 35740] [SCENE] Set Source [The Well of Souls]
+2026/12/19 16:45:20 624587234 1a6203e5 [DEBUG Client 35740] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/19 16:45:20 624587265 78f6ffe5 [WARN Client 35740] Atlas input suspension DISABLED
+2026/12/19 16:45:24 624591328 4cba6a99 [INFO Client 35740] [LOADING SCREEN] (The Well of Souls) Duration = 4.55638 seconds
+2026/12/19 16:45:33 624600125 3ef23181 [INFO Client 35740] Lurking Creature: His power yields reward.
+2026/12/19 16:45:36 624603234 52885197 [INFO Client 35740] [WINDOW] Lost focus
+2026/12/19 16:45:40 624606781 528852dd [INFO Client 35740] [WINDOW] Gained focus
+2026/12/19 16:45:40 624607375 3ef23181 [INFO Client 35740] Lurking Creature: Embrace darkness.
+2026/12/19 16:45:43 624610375 2d913a95 [DEBUG Client 35740] Got Instance Details from login server
+2026/12/19 16:45:44 624610421 2caa05ff [DEBUG Client 35740] Generating level 65 area "HideoutLimestone" with seed 1
+2026/12/19 16:45:44 624610437 f0c29e1e [INFO Client 35740] Tile hash: 3468914422
+2026/12/19 16:45:44 624610437 f0c29e36 [INFO Client 35740] Doodad hash: 2967058360
+2026/12/19 16:45:44 624610437 775ae813 [INFO Client 35740] [SCENE] Set Source [(null)]
+2026/12/19 16:45:44 624610437 775ae813 [INFO Client 35740] [SCENE] Set Source [Limestone Hideout]
+2026/12/20 01:16:08 655234750 2caa05ff [DEBUG Client 1308] Generating level 80 area "MapChannel" with seed 4292206200
+2026/12/20 01:16:08 655235031 f0c29e1e [INFO Client 1308] Tile hash: 2977084374
+2026/12/20 01:16:08 655235031 f0c29e36 [INFO Client 1308] Doodad hash: 316300499
+2026/12/20 01:16:08 655235031 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:16:08 655235031 775ae813 [INFO Client 1308] [SCENE] Set Source [Channel]
+2026/12/20 01:16:08 655235171 1a6203e5 [DEBUG Client 1308] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/20 01:16:09 655235781 4cba6a99 [INFO Client 1308] [LOADING SCREEN] (Channel) Duration = 1.13681 seconds
+2026/12/20 01:16:15 655241906 833064f7 [CRIT Client 1308] File Not Found: Metadata/Effects/Spells/ascendancy_classes/assassin/epk/assassin_steath_active.epk. Using fallback EPK file
+2026/12/20 01:16:17 655243500 833064f7 [CRIT Client 1308] File Not Found: Metadata/Effects/Spells/ascendancy_classes/weaponmaster/ReservationSkills/BloodLossFromHit/EPKs/bloodloss_tendril.epk. Using fallback EPK file
+2026/12/20 01:16:18 655245109 977fb559 [WARN Client 1308] No NPC found for CharacterAudioEvents response: Squire_AggroGeneric_Random
+2026/12/20 01:16:21 655247500 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:16:21 655247750 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:16:33 655260359 a4792d1 [CRIT Client 1308] Attempted to call GEAL method in variable 3645042629, but the variable actually contains values of type GameObject
+2026/12/20 01:16:58 655284953 3ef23181 [INFO Client 1308] : The sky falls. The land burns.
+2026/12/20 01:17:09 655296265 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:17:10 655296906 b1265980 [WARN Client 1308] Unable to find a suitable fallback location to avoid collision between duplicants while spawning a AncestralCall duplicant for action id 35176 (BladeOfNightPlayer)
+2026/12/20 01:17:54 655341187 aad37799 [WARN Client 1308] Matching object found for InstanceClientActionUpdate, but no matching action was found on object to update.
+2026/12/20 01:18:19 655365625 d80b114f [INFO Client 1308] [EShopResource] Attempting to request shop data
+2026/12/20 01:18:19 655365656 d80b15a4 [DEBUG Client 1308] [EShopResource] Loaded cached shop data from disk
+2026/12/20 01:18:44 655391312 a4792d1 [CRIT Client 1308] Attempted to call GEAL method in variable 3645042629, but the variable actually contains values of type GameObject
+2026/12/20 01:18:46 655392765 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:46 655392953 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:46 655393156 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:47 655394250 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:48 655394437 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:49 655396171 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:51 655397515 a4792d1 [CRIT Client 1308] Attempted to call GEAL method in variable 3645042629, but the variable actually contains values of type GameObject
+2026/12/20 01:18:55 655402171 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:55 655402171 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:55 655402171 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:18:55 655402359 ff72f3c5 [CRIT Client 1308] Tried to push with 0 step direction.
+2026/12/20 01:19:00 655406734 a4792d1 [CRIT Client 1308] Attempted to call GEAL method in variable 3645042629, but the variable actually contains values of type GameObject
+2026/12/20 01:19:10 655417343 3ef23181 [INFO Client 1308] Hask, the Fallen Son: My King nears!
+2026/12/20 01:19:18 655424578 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:18 655424843 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:18 655425093 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:19 655425421 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:19 655425687 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:19 655425937 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:19 655426203 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:20 655426453 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:20 655426718 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:19:36 655442640 3ef23181 [INFO Client 1308] : The sky falls. The land burns.
+2026/12/20 01:19:51 655457421 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:20:07 655473937 a4792d1 [CRIT Client 1308] Attempted to call GEAL method in variable 3645042629, but the variable actually contains values of type GameObject
+2026/12/20 01:20:07 655474140 a4792d1 [CRIT Client 1308] Attempted to call GEAL method in variable 3645042629, but the variable actually contains values of type GameObject
+2026/12/20 01:20:20 655486734 2d913a95 [DEBUG Client 1308] Got Instance Details from login server
+2026/12/20 01:20:20 655486796 2caa05ff [DEBUG Client 1308] Generating level 81 area "Abyss_Depths3" with seed 1142342142
+2026/12/20 01:20:20 655487031 f0c29e1e [INFO Client 1308] Tile hash: 1724371645
+2026/12/20 01:20:20 655487031 f0c29e36 [INFO Client 1308] Doodad hash: 1658026007
+2026/12/20 01:20:20 655487046 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:20:20 655487046 775ae813 [INFO Client 1308] [SCENE] Set Source [Abyssal Depths]
+2026/12/20 01:20:20 655487328 1a6203e5 [DEBUG Client 1308] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/20 01:20:21 655487765 4cba6a99 [INFO Client 1308] [LOADING SCREEN] (Abyssal Depths) Duration = 1.02767 seconds
+2026/12/20 01:20:32 655499140 977fb559 [WARN Client 1308] No NPC found for CharacterAudioEvents response: Squire_AggroGeneric_Random
+2026/12/20 01:20:37 655503593 aad37799 [WARN Client 1308] Matching object found for InstanceClientActionUpdate, but no matching action was found on object to update.
+2026/12/20 01:20:44 655510671 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:20:44 655510906 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:20:44 655511140 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:20:59 655525593 bd68c2fd [WARN Client 1308] Created duplicant for 'Metadata/Monsters/Clone/DuelistFourCloneImmobile@81' more than 1 frame after creation! 1162 - 1184
+2026/12/20 01:20:59 655525859 bd68c2fd [WARN Client 1308] Created duplicant for 'Metadata/Monsters/Clone/DuelistFourCloneImmobile@81' more than 1 frame after creation! 1181 - 1192
+2026/12/20 01:21:00 655526562 31e7df25 [CRIT Client 1308] Error executing GEAL on [33622, 0] CyclonePlayer/cyclone/Cyclone: Requires an Animated Object (or a Game Object with one); value type is Empty
+2026/12/20 01:21:00 655526640 31e7df25 [CRIT Client 1308] Error executing GEAL on [33622, 0] CyclonePlayer/cyclone/Cyclone: Requires an Animated Object (or a Game Object with one); value type is Empty
+2026/12/20 01:21:15 655541718 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:15 655542000 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:15 655542250 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:16 655542562 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:20 655547328 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:32 655558906 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:34 655560578 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:34 655560843 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:34 655561093 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:34 655561390 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:35 655561656 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:35 655561921 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:21:35 655562187 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:22:07 655594312 4bde1b96 [CRIT Client 1308] Attempted to call RemoveAttachedObject on an invalid object or object that is not attached to anything! (Object: Metadata/Items/Weapons/OneHandWeapons/Daggers/DaggersFour/PiercingDagger/PiercingDaggerHeld.ao)
+2026/12/20 01:22:07 655594312 4bde1b96 [CRIT Client 1308] Attempted to call RemoveAttachedObject on an invalid object or object that is not attached to anything! (Object: Metadata/Items/Weapons/OneHandWeapons/Daggers/DaggersFour/EngravedKnife/EngravedKnifeHeld.ao)
+2026/12/20 01:22:08 655594968 4bde1b96 [CRIT Client 1308] Attempted to call RemoveAttachedObject on an invalid object or object that is not attached to anything! (Object: Metadata/Items/Weapons/OneHandWeapons/Daggers/DaggersFour/PiercingDagger/PiercingDaggerHeld.ao)
+2026/12/20 01:22:08 655594968 4bde1b96 [CRIT Client 1308] Attempted to call RemoveAttachedObject on an invalid object or object that is not attached to anything! (Object: Metadata/Items/Weapons/OneHandWeapons/Daggers/DaggersFour/EngravedKnife/EngravedKnifeHeld.ao)
+2026/12/20 01:22:31 655618375 2d913a95 [DEBUG Client 1308] Got Instance Details from login server
+2026/12/20 01:22:32 655618421 2caa05ff [DEBUG Client 1308] Generating level 80 area "MapChannel" with seed 4292206200
+2026/12/20 01:22:32 655618546 f0c29e1e [INFO Client 1308] Tile hash: 2977084374
+2026/12/20 01:22:32 655618546 f0c29e36 [INFO Client 1308] Doodad hash: 316300499
+2026/12/20 01:22:32 655618546 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:22:32 655618562 775ae813 [INFO Client 1308] [SCENE] Set Source [Channel]
+2026/12/20 01:22:32 655618921 1a6203e5 [DEBUG Client 1308] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/20 01:22:33 655619421 4cba6a99 [INFO Client 1308] [LOADING SCREEN] (Channel) Duration = 1.0481 seconds
+2026/12/20 01:22:42 655628812 2d913a95 [DEBUG Client 1308] Got Instance Details from login server
+2026/12/20 01:22:42 655628875 2caa05ff [DEBUG Client 1308] Generating level 65 area "HideoutLimestone" with seed 1
+2026/12/20 01:22:42 655628953 f0c29e1e [INFO Client 1308] Tile hash: 3468914422
+2026/12/20 01:22:42 655628953 f0c29e36 [INFO Client 1308] Doodad hash: 2967058360
+2026/12/20 01:22:42 655628953 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:22:42 655628953 775ae813 [INFO Client 1308] [SCENE] Set Source [Limestone Hideout]
+2026/12/20 01:22:42 655629359 1a6203e5 [DEBUG Client 1308] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/20 01:22:43 655630015 4cba6a99 [INFO Client 1308] [LOADING SCREEN] (Limestone Hideout) Duration = 1.19489 seconds
+2026/12/20 01:22:44 655631171 3ef23181 [INFO Client 1308] : 9 Items identified
+2026/12/20 01:22:45 655631578 78f6ffe5 [WARN Client 1308] Atlas input suspension DISABLED
+2026/12/20 01:22:45 655631671 49538db7 [WARN Client 1308] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinPrefixManaRegeneration1
+2026/12/20 01:22:45 655631671 49538db7 [WARN Client 1308] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinSoullessFormDamageBypassEnergyShield1
+2026/12/20 01:22:46 655632593 78f6ffe5 [WARN Client 1308] Atlas input suspension DISABLED
+2026/12/20 01:22:47 655633640 775ae813 [INFO Client 1308] [SCENE] Set Source [Atlas]
+2026/12/20 01:22:59 655645687 78f6ffe5 [WARN Client 1308] Atlas input suspension DISABLED
+2026/12/20 01:22:59 655645703 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:22:59 655645718 775ae813 [INFO Client 1308] [SCENE] Set Source [Limestone Hideout]
+2026/12/20 01:23:00 655646875 78f6ffe5 [WARN Client 1308] Atlas input suspension DISABLED
+2026/12/20 01:23:00 655646968 49538db7 [WARN Client 1308] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinPrefixManaRegeneration1
+2026/12/20 01:23:00 655646968 49538db7 [WARN Client 1308] Tried to calculate price for mod without entry in GoldModPrices: AssassinCoinSoullessFormDamageBypassEnergyShield1
+2026/12/20 01:23:13 655659921 78f6ffe5 [WARN Client 1308] Atlas input suspension DISABLED
+2026/12/20 01:23:14 655660500 2d913a95 [DEBUG Client 1308] Got Instance Details from login server
+2026/12/20 01:23:14 655660609 2caa05ff [DEBUG Client 1308] Generating level 80 area "MapExcavation" with seed 3151129461
+2026/12/20 01:23:14 655661078 f0c29e1e [INFO Client 1308] Tile hash: 700546065
+2026/12/20 01:23:14 655661078 f0c29e36 [INFO Client 1308] Doodad hash: 129345634
+2026/12/20 01:23:14 655661093 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:23:14 655661093 775ae813 [INFO Client 1308] [SCENE] Set Source [Digsite]
+2026/12/20 01:23:14 655661296 1a6203e5 [DEBUG Client 1308] InstanceClientSetSelfPartyInvitationSecurityCode = 0
+2026/12/20 01:23:16 655663140 4cba6a99 [INFO Client 1308] [LOADING SCREEN] (Digsite) Duration = 2.63581 seconds
+2026/12/20 01:23:17 655663421 64a60fe6 [WARN Client 1308] Failed to create effect graph node (ID: 1428025895). Node type does not exist
+2026/12/20 01:23:17 655663421 35d98df9 [WARN Client 1308] Failed to create effect graph node "VertexFlipBookOffset" in graph "Metadata/Effects/Graphs/General/FlipbookOld.fxgraph"
+2026/12/20 01:23:20 655666812 833064f7 [CRIT Client 1308] File Not Found: Metadata/Effects/Spells/ascendancy_classes/assassin/epk/assassin_steath_active.epk. Using fallback EPK file
+2026/12/20 01:23:21 655668046 833064f7 [CRIT Client 1308] File Not Found: Metadata/Effects/Spells/ascendancy_classes/weaponmaster/ReservationSkills/BloodLossFromHit/EPKs/bloodloss_tendril.epk. Using fallback EPK file
+2026/12/20 01:23:22 655668781 977fb559 [WARN Client 1308] No NPC found for CharacterAudioEvents response: Squire_SkillResponse_Random
+2026/12/20 01:23:23 655669734 3ef23181 [INFO Client 1308] : TestShadow (Assassin) is now level 95
+2026/12/20 01:23:32 655678656 977fb559 [WARN Client 1308] No NPC found for CharacterAudioEvents response: Squire_AggroGeneric_Random
+2026/12/20 01:23:37 655683593 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:23:37 655683953 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:23:37 655684343 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:23:41 655688140 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:23:41 655688406 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:11 655718125 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:11 655718375 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:12 655718593 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:20 655727171 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:26 655732531 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:26 655732796 d5ed4db7 [WARN Client 1308] Unable to create an action for skill instance while attempting to create an action in stance: DaggerDagger, shapeshift form: 9
+2026/12/20 01:24:34 655740984 bd68c2fd [WARN Client 1308] Created duplicant for 'Metadata/Monsters/Clone/DuelistFourCloneImmobile@80' more than 1 frame after creation! 2485 - 2498
+2026/12/20 01:24:35 655741703 31e7df25 [CRIT Client 1308] Error executing GEAL on [33915, 0] CyclonePlayer/cyclone/Cyclone: Requires an Animated Object (or a Game Object with one); value type is Empty
+2026/12/20 01:24:36 655743359 3ef23181 [INFO Client 1308] : TestShadow has been slain.
+2026/12/20 01:24:37 655744171 31e7df25 [CRIT Client 1308] Error executing GEAL on [33923, 0] CyclonePlayer/cyclone/Cyclone: Requires an Animated Object (or a Game Object with one); value type is Empty
+2026/12/20 01:24:43 655749484 2d913a95 [DEBUG Client 1308] Got Instance Details from login server
+2026/12/20 01:24:43 655749531 2caa05ff [DEBUG Client 1308] Generating level 65 area "HideoutLimestone" with seed 1
+2026/12/20 01:24:43 655749546 f0c29e1e [INFO Client 1308] Tile hash: 3468914422
+2026/12/20 01:24:43 655749546 f0c29e36 [INFO Client 1308] Doodad hash: 2967058360
+2026/12/20 01:24:43 655749546 775ae813 [INFO Client 1308] [SCENE] Set Source [(null)]
+2026/12/20 01:24:43 655749546 775ae813 [INFO Client 1308] [SCENE] Set Source [Limestone Hideout]

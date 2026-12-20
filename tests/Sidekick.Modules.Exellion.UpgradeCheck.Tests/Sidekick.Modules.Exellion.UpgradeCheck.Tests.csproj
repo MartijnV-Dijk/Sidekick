@@ -26,6 +26,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Sidekick.Modules.Exellion.UpgradeCheck\Sidekick.Modules.Exellion.UpgradeCheck.csproj"/>
+        <ProjectReference Include="..\Sidekick.Modules.Exellion.Testing\Sidekick.Modules.Exellion.Testing.csproj"/>
     </ItemGroup>
 
 </Project>

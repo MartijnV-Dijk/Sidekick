@@ -1,0 +1,17 @@
+@page "/settings/map-runs"
+@using Sidekick.Common.Ui.Menu
+
+<LayoutMenu>
+    <LeftContent>
+        <SidekickSettingsMenu />
+    </LeftContent>
+    <ChildContent>
+        <AppContainer>
+            <FormFieldset Legend="@Resources.Map_Runs">
+                <ClientLogImporter />
+            </FormFieldset>
+        </AppContainer>
+    </ChildContent>
+</LayoutMenu>
+
+@inject IStringLocalizer<MapRunsResources> Resources

@@ -1,0 +1,3 @@
+{"id":"2766008150-1797689510000","areaId":"MapDeforestation","areaLevel":80,"seed":2766008150,"character":null,"startedAt":1797689510000,"lastActiveAt":1797691856000,"activeMs":2275000,"entries":1,"deaths":0,"sideAreas":[],"finished":true}
+{"id":"4292206200-1797725768000","areaId":"MapChannel","areaLevel":80,"seed":4292206200,"character":null,"startedAt":1797725768000,"lastActiveAt":1797726162000,"activeMs":394000,"entries":2,"deaths":0,"sideAreas":["Abyss_Depths3"],"finished":true}
+{"id":"3151129461-1797726194000","areaId":"MapExcavation","areaLevel":80,"seed":3151129461,"character":null,"startedAt":1797726194000,"lastActiveAt":1797726283000,"activeMs":89000,"entries":1,"deaths":1,"sideAreas":[],"finished":false}
