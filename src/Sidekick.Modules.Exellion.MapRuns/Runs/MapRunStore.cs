@@ -1,0 +1,148 @@
+using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
+
+namespace Sidekick.Modules.Exellion.MapRuns.Runs;
+
+/// <summary>
+/// The run history file Exellion keeps: one JSON run per line, a run's latest line wins. Both apps append to it, so
+/// before writing, the store reads what the other app appended since, which keeps a waystone or loot Exellion added.
+/// </summary>
+public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
+{
+    private const int MaxLinesPerRunBeforeCompacting = 3;
+    private const byte Newline = (byte)'\n';
+
+    internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
+
+    private readonly OrderedDictionary<string, string> serializedRunById = new();
+    private readonly Lock gate = new();
+    private long bytesRead;
+
+    public static string ExellionFilePath { get; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "exellion",
+        "apt-data",
+        "map-runs.ndjson");
+
+    public void Record(IEnumerable<MapRun> runs)
+    {
+        lock (gate)
+        {
+            ReadNewLines();
+
+            var newLines = new StringBuilder();
+            foreach (var incoming in runs)
+            {
+                serializedRunById.TryGetValue(incoming.Id, out var storedLine);
+                var run = storedLine == null ? incoming : KeepAddedDetails(incoming, JsonSerializer.Deserialize<MapRun>(storedLine, JsonOptions)!);
+                var serialized = JsonSerializer.Serialize(run, JsonOptions);
+                if (serialized == storedLine) continue;
+
+                serializedRunById[run.Id] = serialized;
+                newLines.Append(serialized).Append('\n');
+            }
+
+            if (newLines.Length > 0) Append(newLines.ToString());
+        }
+    }
+
+    /// <summary>
+    /// Waystones and loot are added live and never appear in Client.txt, so a run rebuilt from the log must not wipe
+    /// them.
+    /// </summary>
+    private static MapRun KeepAddedDetails(MapRun incoming, MapRun stored) => incoming with
+    {
+        Waystone = incoming.Waystone ?? stored.Waystone,
+        Loot = incoming.Loot ?? stored.Loot,
+    };
+
+    private void Append(string lines)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+            using var stream = new FileStream(filePath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+            stream.Write(Encoding.UTF8.GetBytes(lines));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            logger.LogError(exception, "[MapRuns] Could not save runs to {FilePath}", filePath);
+        }
+    }
+
+    /// <summary>
+    /// Reads the lines added since the last read, its own included. A file shorter than what was read means the other
+    /// app compacted it, so it is read again from the start.
+    /// </summary>
+    private void ReadNewLines()
+    {
+        if (!File.Exists(filePath)) return;
+
+        using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        if (stream.Length < bytesRead)
+        {
+            serializedRunById.Clear();
+            bytesRead = 0;
+        }
+
+        var isFirstRead = bytesRead == 0;
+        stream.Position = bytesRead;
+        var unread = new byte[stream.Length - bytesRead];
+        stream.ReadExactly(unread);
+        stream.Close();
+
+        var completeLength = Array.LastIndexOf(unread, Newline) + 1;
+        bytesRead += completeLength;
+        var lines = Encoding.UTF8.GetString(unread, 0, completeLength)
+            .Split('\n')
+            .Select(line => line.TrimEnd('\r'))
+            .Where(line => line.Length > 0)
+            .ToList();
+
+        foreach (var line in lines)
+        {
+            var run = TryReadRun(line);
+            if (run == null)
+            {
+                logger.LogWarning("[MapRuns] Skipped a damaged line in {FilePath}", filePath);
+                continue;
+            }
+
+            serializedRunById[run.Id] = line;
+        }
+
+        if (isFirstRead && lines.Count > serializedRunById.Count * MaxLinesPerRunBeforeCompacting) Compact();
+    }
+
+    private static MapRun? TryReadRun(string line)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<MapRun>(line, JsonOptions);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private void Compact()
+    {
+        var temporaryPath = filePath + ".tmp";
+        try
+        {
+            File.WriteAllText(temporaryPath, string.Concat(serializedRunById.Values.Select(line => line + "\n")));
+            File.Move(temporaryPath, filePath, overwrite: true);
+            bytesRead = new FileInfo(filePath).Length;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            logger.LogWarning(exception, "[MapRuns] Could not compact {FilePath}", filePath);
+        }
+    }
+}

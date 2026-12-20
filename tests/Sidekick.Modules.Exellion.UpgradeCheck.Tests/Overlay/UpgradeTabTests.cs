@@ -5,6 +5,7 @@ using Moq;
 using Sidekick.Common.Ui.Tabs;
 using Sidekick.Game.ItemClasses;
 using Sidekick.Game.Parser.Items;
+using Sidekick.Modules.Exellion.Testing;
 using Sidekick.Modules.Exellion.UpgradeCheck.Builds;
 using Sidekick.Modules.Exellion.UpgradeCheck.Overlay;
 using Xunit;

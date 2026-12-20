@@ -2,6 +2,7 @@ using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using Sidekick.Common.Settings;
+using Sidekick.Modules.Exellion.Testing;
 using Sidekick.Modules.Exellion.UpgradeCheck.Settings;
 using Xunit;
 

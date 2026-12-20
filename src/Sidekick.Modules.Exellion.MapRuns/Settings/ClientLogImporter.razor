@@ -1,0 +1,51 @@
+<div class="flex flex-col gap-3">
+    <TextBase>@(Follower.FollowedPath is { } path ? Resources.Following_Log(path) : Resources.No_Log)</TextBase>
+    <TextCaption>@Resources.Import_Help</TextCaption>
+    <div class="flex items-center gap-3">
+        <ButtonPrimary OnClick="ImportAsync" Disabled="importing">@Resources.Import_Runs</ButtonPrimary>
+        @if (importing)
+        {
+            <ProgressSpinner />
+            <TextBase>@Resources.Importing</TextBase>
+        }
+        else if (outcome != null)
+        {
+            <TextBase>@outcome</TextBase>
+        }
+    </div>
+    @if (error != null)
+    {
+        <AlertError IsCritical="false">@error</AlertError>
+    }
+</div>
+
+@inject IClientLogFollower Follower
+@inject IStringLocalizer<MapRunsResources> Resources
+
+@code {
+
+    private bool importing;
+    private string? outcome;
+    private string? error;
+
+    private async Task ImportAsync()
+    {
+        importing = true;
+        outcome = null;
+        error = null;
+        try
+        {
+            var import = await Follower.ImportAsync();
+            outcome = import == null ? Resources.No_Log : Resources.Imported(import.RunCount);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            error = Resources.Import_Failed(exception.Message);
+        }
+        finally
+        {
+            importing = false;
+        }
+    }
+
+}

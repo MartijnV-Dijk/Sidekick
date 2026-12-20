@@ -1,4 +1,5 @@
 using Bunit;
+using Sidekick.Modules.Exellion.Testing;
 using Sidekick.Modules.Exellion.UpgradeCheck.Overlay;
 using Sidekick.Modules.Exellion.UpgradeCheck.PathOfBuilding;
 using Xunit;

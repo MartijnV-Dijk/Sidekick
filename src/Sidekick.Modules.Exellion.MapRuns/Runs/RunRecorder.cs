@@ -1,0 +1,161 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Sidekick.Modules.Exellion.MapRuns.ClientLog;
+
+namespace Sidekick.Modules.Exellion.MapRuns.Runs;
+
+/// <summary>
+/// Turns Client.txt events into map runs, a port of Exellion's run recorder: one run per map instance (area and
+/// seed), with the time spent in the map and its side areas, paused while AFK.
+/// </summary>
+public sealed partial class RunRecorder
+{
+    private enum Location
+    {
+        Map,
+        SideArea,
+        Elsewhere,
+    }
+
+    private MapRun? currentRun;
+    private Location location = Location.Elsewhere;
+    private long enteredAt;
+    private long lastEventAt;
+    private bool isAfk;
+    private string? character;
+
+    /// <returns>Every run the event changed, in its new state.</returns>
+    public IReadOnlyList<MapRun> Handle(ClientLogEvent logEvent)
+    {
+        if (logEvent.Timestamp < lastEventAt) StartOver();
+
+        var previousEventAt = lastEventAt;
+        lastEventAt = logEvent.Timestamp;
+
+        switch (logEvent)
+        {
+            case ZoneLoaded zone:
+                return EnterArea(zone);
+            case GameStarted:
+                return LeaveAreaAt(previousEventAt);
+            case AfkChanged afk:
+                return SetAfk(afk.IsAfk, afk.Timestamp);
+            case LevelReached levelUp:
+                character = levelUp.CharacterName;
+                return [];
+            case PlayerSlain when currentRun != null && location != Location.Elsewhere:
+                currentRun = currentRun with { Deaths = currentRun.Deaths + 1 };
+                return [currentRun];
+            default:
+                return [];
+        }
+    }
+
+    private static bool IsMapArea(string areaId) => areaId.StartsWith("Map", StringComparison.Ordinal);
+
+    private void StartOver()
+    {
+        currentRun = null;
+        location = Location.Elsewhere;
+        enteredAt = 0;
+        isAfk = false;
+    }
+
+    private bool IsInRun => currentRun != null && location != Location.Elsewhere;
+
+    private void AddActiveTimeUntil(long leftAt)
+    {
+        if (currentRun == null || !IsInRun || isAfk) return;
+
+        currentRun = currentRun with
+        {
+            ActiveMs = currentRun.ActiveMs + Math.Max(0, leftAt - enteredAt),
+            LastActiveAt = leftAt,
+        };
+    }
+
+    private IReadOnlyList<MapRun> SetAfk(bool nowAfk, long at)
+    {
+        if (nowAfk == isAfk) return [];
+
+        if (nowAfk)
+        {
+            AddActiveTimeUntil(at);
+        }
+        else
+        {
+            enteredAt = at;
+        }
+
+        isAfk = nowAfk;
+        return IsInRun ? [currentRun!] : [];
+    }
+
+    private IReadOnlyList<MapRun> LeaveAreaAt(long leftAt)
+    {
+        if (!IsInRun) return [];
+
+        AddActiveTimeUntil(leftAt);
+        location = Location.Elsewhere;
+        isAfk = false;
+        return [currentRun!];
+    }
+
+    private List<MapRun> EnterArea(ZoneLoaded zone)
+    {
+        var wasInRun = IsInRun;
+        AddActiveTimeUntil(zone.Timestamp);
+        enteredAt = zone.Timestamp;
+        isAfk = false;
+        var changedRuns = new List<MapRun>();
+
+        if (IsMapArea(zone.AreaId))
+        {
+            if (currentRun != null && currentRun.Seed == zone.Seed && currentRun.AreaId == zone.AreaId)
+            {
+                currentRun = currentRun with { Entries = currentRun.Entries + 1 };
+            }
+            else
+            {
+                if (currentRun != null) changedRuns.Add(currentRun with { Finished = true });
+                currentRun = NewRun(zone);
+            }
+
+            location = Location.Map;
+        }
+        else if (currentRun != null && wasInRun && !OutsideRunArea().IsMatch(zone.AreaId))
+        {
+            location = Location.SideArea;
+            if (!currentRun.SideAreas.Contains(zone.AreaId))
+            {
+                currentRun = currentRun with { SideAreas = [.. currentRun.SideAreas, zone.AreaId] };
+            }
+        }
+        else
+        {
+            location = Location.Elsewhere;
+        }
+
+        if (currentRun != null) changedRuns.Add(currentRun);
+        return changedRuns;
+    }
+
+    private MapRun NewRun(ZoneLoaded zone) => new()
+    {
+        Id = string.Create(CultureInfo.InvariantCulture, $"{zone.Seed}-{zone.Timestamp}"),
+        AreaId = zone.AreaId,
+        AreaLevel = zone.AreaLevel,
+        Seed = zone.Seed,
+        Character = character,
+        StartedAt = zone.Timestamp,
+        LastActiveAt = zone.Timestamp,
+        ActiveMs = 0,
+        Entries = 1,
+        Deaths = 0,
+        SideAreas = [],
+        Finished = false,
+    };
+
+    [GeneratedRegex("hideout|town|^G[0-9]+_", RegexOptions.IgnoreCase)]
+    private static partial Regex OutsideRunArea();
+}
