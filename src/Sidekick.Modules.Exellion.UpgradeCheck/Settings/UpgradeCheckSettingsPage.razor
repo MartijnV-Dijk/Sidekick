@@ -1,0 +1,17 @@
+@page "/settings/upgrade-check"
+@using Sidekick.Common.Ui.Menu
+
+<LayoutMenu>
+    <LeftContent>
+        <SidekickSettingsMenu />
+    </LeftContent>
+    <ChildContent>
+        <AppContainer>
+            <FormFieldset Legend="@Resources.Upgrade_Check">
+                <PobBuildFileEditor />
+            </FormFieldset>
+        </AppContainer>
+    </ChildContent>
+</LayoutMenu>
+
+@inject IStringLocalizer<UpgradeCheckResources> Resources

@@ -15,6 +15,7 @@
 @using Sidekick.Modules.Items.Valuation
 @using Sidekick.Modules.Items.Wiki
 @using Sidekick.Modules.Items.Trade
+@using Sidekick.Modules.Exellion.UpgradeCheck.Overlay
 
 <LayoutItem>
     <LeftContent>
@@ -40,6 +41,7 @@
                                 <ExchangeTab/>
                                 <ValuationTab/>
                                 <TradeTab/>
+                                <UpgradeTab/>
                                 @* Removed. Restore with #1168
                                 <ToolTab/>
                                 *@
@@ -67,6 +69,8 @@
                             <ExchangeResult/> break;
                         case "valuation":
                             <ValuationResult/> break;
+                        case UpgradeTab.TabId:
+                            <UpgradeResult/> break;
                         case "chromatic":
                             <ChromaticCalculator/> break;
                     }

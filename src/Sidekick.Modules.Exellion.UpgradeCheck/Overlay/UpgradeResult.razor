@@ -1,0 +1,48 @@
+<div class="flex flex-col gap-3">
+    @switch (Session.State)
+    {
+        case { Status: UpgradeCheckStatus.NoBuild }:
+            <TextBase>@Resources.No_Build</TextBase>
+            break;
+        case { Status: UpgradeCheckStatus.Checking }:
+            <div class="flex items-center gap-2">
+                <ProgressSpinner />
+                <TextBase>@Resources.Checking</TextBase>
+            </div>
+            break;
+        case { Status: UpgradeCheckStatus.Failed, Error: var error }:
+            <AlertError>@error</AlertError>
+            break;
+        case { Status: UpgradeCheckStatus.Done, Result: { } result }:
+            <BuildStatusLine Build="result.Build" OnReload="Session.ReloadBuildAsync" />
+            @if (result.Comparison.Slots.Count == 0)
+            {
+                <TextBase>@Resources.No_Slots</TextBase>
+            }
+            @foreach (var slot in result.Comparison.Slots)
+            {
+                <UpgradeSlotResult @key="slot.Slot" Comparison="slot" OnEquip="Session.EquipAsync" />
+            }
+            break;
+    }
+</div>
+
+@inject UpgradeCheckSession Session
+@inject IStringLocalizer<UpgradeCheckResources> Resources
+@implements IDisposable
+
+@code {
+
+    protected override void OnInitialized()
+    {
+        Session.StateChanged += OnStateChanged;
+    }
+
+    private void OnStateChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Session.StateChanged -= OnStateChanged;
+    }
+
+}

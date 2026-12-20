@@ -1,0 +1,90 @@
+<div class="flex flex-col gap-1">
+    <div class="flex items-center justify-between gap-2">
+        <span class="truncate">
+            @Comparison.Label
+            <span class="text-stone-400">@Resources.Replacing(Comparison.Replacing ?? Resources.Empty_Slot)</span>
+        </span>
+        <span class="whitespace-nowrap rounded px-2 text-sm @VerdictClasses">@VerdictText</span>
+    </div>
+
+    @if (Summary.KeyChanges.Count > 0)
+    {
+        <ul>
+            @foreach (var change in Summary.KeyChanges)
+            {
+                <StatChangeRow @key="change.Stat" Change="change" />
+            }
+        </ul>
+    }
+
+    @foreach (var drop in Summary.ResistanceDrops)
+    {
+        <AlertError IsCritical="false" Flat="true">@Resources.Resistance_Drop(drop.Label, StatFormat.Number(drop.After))</AlertError>
+    }
+
+    @if (ChangeCount > 0)
+    {
+        <div class="flex justify-between text-sm text-stone-400">
+            <ButtonLink OnClick="() => ShowAllChanges = !ShowAllChanges">
+                @(ShowAllChanges ? Resources.Hide_Changes : Resources.Show_Changes(ChangeCount))
+            </ButtonLink>
+            <ButtonLink OnClick="() => OnEquip.InvokeAsync(Comparison.Slot)">@Resources.Equipped_This</ButtonLink>
+        </div>
+    }
+
+    @if (ShowAllChanges)
+    {
+        <div class="rounded bg-stone-800 px-2 py-1">
+            <ul>
+                @foreach (var change in Comparison.Player)
+                {
+                    <StatChangeRow @key="change.Stat" Change="change" />
+                }
+            </ul>
+            @if (Comparison.Minion is { Count: > 0 } minionChanges)
+            {
+                <div class="mt-1 text-stone-400">@Resources.Minion</div>
+                <ul>
+                    @foreach (var change in minionChanges)
+                    {
+                        <StatChangeRow @key="change.Stat" Change="change" />
+                    }
+                </ul>
+            }
+        </div>
+    }
+</div>
+
+@inject IStringLocalizer<UpgradeCheckResources> Resources
+
+@code {
+
+    [Parameter]
+    public required PobSlotComparison Comparison { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnEquip { get; set; }
+
+    private bool ShowAllChanges { get; set; }
+
+    private SlotSummary Summary => SlotSummarizer.Summarize(Comparison);
+
+    private int ChangeCount => Comparison.Player.Count + (Comparison.Minion?.Count ?? 0);
+
+    private string VerdictText => Summary.Verdict switch
+    {
+        UpgradeVerdict.Upgrade => Resources.Verdict_Upgrade,
+        UpgradeVerdict.Downgrade => Resources.Verdict_Downgrade,
+        UpgradeVerdict.TradeOff => Resources.Verdict_TradeOff,
+        _ => Resources.Verdict_NoChange,
+    };
+
+    private string VerdictClasses => Summary.Verdict switch
+    {
+        UpgradeVerdict.Upgrade => "bg-green-700 text-stone-100",
+        UpgradeVerdict.Downgrade => "bg-red-700 text-stone-100",
+        UpgradeVerdict.TradeOff => "bg-yellow-600 text-stone-900",
+        _ => "bg-stone-700 text-stone-300",
+    };
+
+}

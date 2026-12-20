@@ -18,6 +18,11 @@ Sidekick's own conventions are in `AGENTS.md` and apply here too.
 Every upstream merge can conflict here and nowhere else. Keep each change to a line or two, and add a line to this list whenever another upstream file has to change.
 
 - `LICENSE`: the fork's copyright line.
+- `Sidekick.slnx`: the Exellion projects and their tests.
+- `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
+- `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: a reference to the upgrade check module.
+- `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay.
+- `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the link to the upgrade check settings. Plain English text, since Sidekick's shared strings would need upstream translations.
 
 ## Rules of the game
 
@@ -36,7 +41,11 @@ Sidekick's own hotkeys that send more keys (chat commands, Find items, regex hot
 - Same name, same data: settings and the database live in `%APPDATA%\sidekick`, shared with any real Sidekick install on the same PC.
 - Exellion's run history is `%APPDATA%\exellion\apt-data\map-runs.ndjson`. The port reads and writes that same file in the same `MapRun` shape, so history keeps working and both apps can run side by side during the port.
 - Warnings are errors (`Directory.Build.props`). Package versions live only in `Directory.Packages.props`.
-- Every `.resx` needs `fr` and `ko` translations, the localization generator checks it.
+- Every upstream `.resx` needs `fr` and `ko` translations, the localization generator checks it. Exellion projects set `<LocalizationCultures></LocalizationCultures>` in their `.csproj` and ship English only.
+- Exellion settings use their own keys (`UpgradeCheckSettingKeys` and the like, prefixed `Exellion_`), never new entries in upstream `SettingKeys.cs`.
+- Path of Building lives in `pob/` at the repo root; `PobDirectory` finds it by walking up from the running executable. Upgrade check tests that start the real worker skip themselves until `node pob/setup.mjs` has run.
+- An installed Sidekick listens to the same hotkeys and takes port 5000, so the dev build moves to 5001 and both answer Ctrl+D. Exit the installed one from the tray before testing in game.
+- bUnit's `Find` and `FindAll` fail to load with the AngleSharp version `Directory.Packages.props` pins for a security fix. Component tests use `Query` and `QueryAll` from `RenderedMarkup` instead.
 - The UI build needs Node and npm on Windows.
 - Closing the desktop window only hides it in the tray. Exit Sidekick from the tray before building, or the build fails on locked files.
 - The working tree uses CRLF (`core.autocrlf`). Scripted text replacements must normalise `\r\n` first.
