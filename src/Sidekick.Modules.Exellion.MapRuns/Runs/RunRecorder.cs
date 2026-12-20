@@ -7,7 +7,7 @@ namespace Sidekick.Modules.Exellion.MapRuns.Runs;
 /// <summary>
 /// Turns Client.txt events into map runs, a port of Exellion's run recorder: one run per map instance (area and
 /// seed), with the time spent in the map and its side areas, paused while AFK. A waystone checked shortly before goes
-/// to the next run at its monster level.
+/// to the next run at its monster level, or one level above it.
 /// </summary>
 public sealed partial class RunRecorder
 {
@@ -17,6 +17,12 @@ public sealed partial class RunRecorder
     /// Client.txt has whole seconds, so a map entered right after the check can be logged up to a second before it.
     /// </summary>
     private const long LogTimestampPrecision = 1000;
+
+    /// <summary>
+    /// An irradiated map, from the atlas tree or a tablet, is one level above its waystone. Exellion only matched the
+    /// exact level, so it never attached a waystone to those.
+    /// </summary>
+    private const int IrradiatedLevels = 1;
 
     private sealed record CheckedWaystone(Waystone Waystone, long CheckedAt);
 
@@ -175,7 +181,8 @@ public sealed partial class RunRecorder
 
             var sinceCheck = zone.Timestamp - checkedWaystone.CheckedAt;
             var isRecentEnough = sinceCheck >= -LogTimestampPrecision && sinceCheck <= WaystoneMatchWindow;
-            if (!isRecentEnough || checkedWaystone.Waystone.MonsterLevel != zone.AreaLevel) return null;
+            var levelsAboveWaystone = zone.AreaLevel - checkedWaystone.Waystone.MonsterLevel;
+            if (!isRecentEnough || levelsAboveWaystone is < 0 or > IrradiatedLevels) return null;
 
             var waystone = checkedWaystone.Waystone;
             checkedWaystone = null;

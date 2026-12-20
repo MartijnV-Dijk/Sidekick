@@ -221,11 +221,23 @@ public class RunRecorderTests
     }
 
     [Fact]
-    public void IgnoresAWaystoneWhoseMonsterLevelDoesNotMatchTheMap()
+    public void AttachesTheWaystoneToAnIrradiatedMapOneLevelAbove()
     {
         recorder.RememberCheckedWaystone(Tier15, At(-1));
 
         var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, 80)));
+
+        Assert.Same(Tier15, run.Waystone);
+    }
+
+    [Theory]
+    [InlineData(78)]
+    [InlineData(81)]
+    public void IgnoresAWaystoneWhoseMonsterLevelDoesNotFitTheMap(int areaLevel)
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(-1));
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, areaLevel)));
 
         Assert.Null(run.Waystone);
     }

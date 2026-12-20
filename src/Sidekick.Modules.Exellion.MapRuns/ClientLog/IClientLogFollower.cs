@@ -17,7 +17,7 @@ public interface IClientLogFollower : IInitializableService
     Task<ClientLogImport?> ImportAsync();
 
     /// <summary>
-    /// Attaches the waystone to the next map run at its monster level, if that run starts within 30 minutes.
+    /// Attaches the waystone to the next map run at its monster level or one above, if that run starts within 30 minutes.
     /// </summary>
     void RememberCheckedWaystone(Waystone waystone);
 }
