@@ -11,11 +11,8 @@ public sealed record MapRun
 {
     public required string Id { get; init; }
 
-    /// <summary>
-    /// Kept as Exellion wrote it until the waystone capture is ported.
-    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public JsonElement? Waystone { get; init; }
+    public Waystone? Waystone { get; init; }
 
     public required string AreaId { get; init; }
 

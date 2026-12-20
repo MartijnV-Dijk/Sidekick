@@ -31,6 +31,16 @@ public sealed class ClientLogFollowerTests : IDisposable
     private readonly Mock<ISettingsService> settings = new();
     private readonly ClientLogFollower follower;
 
+    /// <summary>
+    /// A clock stopped just before <see cref="SecondMap"/> starts, in the local time the follower reads the log in.
+    /// </summary>
+    private sealed class ClockBeforeSecondMap : TimeProvider
+    {
+        private static readonly DateTime LocalNow = new(2026, 12, 20, 1, 23, 0);
+
+        public override DateTimeOffset GetUtcNow() => new DateTimeOffset(LocalNow, TimeZoneInfo.Local.GetUtcOffset(LocalNow)).ToUniversalTime();
+    }
+
     public ClientLogFollowerTests()
     {
         logPath = folder.File("Client.txt");
@@ -42,7 +52,7 @@ public sealed class ClientLogFollowerTests : IDisposable
             processProvider.Object,
             settings.Object,
             new MapRunStore(historyPath, NullLogger<MapRunStore>.Instance),
-            TimeProvider.System,
+            new ClockBeforeSecondMap(),
             NullLogger<ClientLogFollower>.Instance);
     }
 
@@ -67,6 +77,19 @@ public sealed class ClientLogFollowerTests : IDisposable
 
         Assert.Equal(["MapExcavation"], RecordedAreas());
         Assert.Equal(logPath, follower.FollowedPath);
+    }
+
+    [Fact]
+    public async Task AttachesAWaystoneCheckedNowToTheNextMapTheGameLogs()
+    {
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+        follower.RememberCheckedWaystone(new Waystone { Name = "Waystone (Tier 16)", Tier = 16, MonsterLevel = 80, Rarity = "Rare", Modifiers = [] });
+        File.AppendAllText(logPath, SecondMap);
+
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+
+        Assert.StartsWith("""{"id":"3151129461-""", File.ReadAllLines(historyPath)[0]);
+        Assert.Contains(""","waystone":{"name":"Waystone (Tier 16)",""", File.ReadAllLines(historyPath)[0]);
     }
 
     [Fact]

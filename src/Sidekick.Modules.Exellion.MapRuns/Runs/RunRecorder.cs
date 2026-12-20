@@ -6,10 +6,20 @@ namespace Sidekick.Modules.Exellion.MapRuns.Runs;
 
 /// <summary>
 /// Turns Client.txt events into map runs, a port of Exellion's run recorder: one run per map instance (area and
-/// seed), with the time spent in the map and its side areas, paused while AFK.
+/// seed), with the time spent in the map and its side areas, paused while AFK. A waystone checked shortly before goes
+/// to the next run at its monster level.
 /// </summary>
 public sealed partial class RunRecorder
 {
+    private const long WaystoneMatchWindow = 30 * 60_000;
+
+    /// <summary>
+    /// Client.txt has whole seconds, so a map entered right after the check can be logged up to a second before it.
+    /// </summary>
+    private const long LogTimestampPrecision = 1000;
+
+    private sealed record CheckedWaystone(Waystone Waystone, long CheckedAt);
+
     private enum Location
     {
         Map,
@@ -23,6 +33,20 @@ public sealed partial class RunRecorder
     private long lastEventAt;
     private bool isAfk;
     private string? character;
+    private CheckedWaystone? checkedWaystone;
+    private readonly Lock checkedWaystoneGate = new();
+
+    /// <summary>
+    /// Called from the price check, on another thread than the log reading.
+    /// </summary>
+    /// <param name="checkedAt">Unix milliseconds.</param>
+    public void RememberCheckedWaystone(Waystone waystone, long checkedAt)
+    {
+        lock (checkedWaystoneGate)
+        {
+            checkedWaystone = new CheckedWaystone(waystone, checkedAt);
+        }
+    }
 
     /// <returns>Every run the event changed, in its new state.</returns>
     public IReadOnlyList<MapRun> Handle(ClientLogEvent logEvent)
@@ -140,9 +164,29 @@ public sealed partial class RunRecorder
         return changedRuns;
     }
 
+    /// <summary>
+    /// A waystone checked after the map was entered never matches, which keeps it off older runs replayed from the log.
+    /// </summary>
+    private Waystone? TakeWaystoneFor(ZoneLoaded zone)
+    {
+        lock (checkedWaystoneGate)
+        {
+            if (checkedWaystone == null) return null;
+
+            var sinceCheck = zone.Timestamp - checkedWaystone.CheckedAt;
+            var isRecentEnough = sinceCheck >= -LogTimestampPrecision && sinceCheck <= WaystoneMatchWindow;
+            if (!isRecentEnough || checkedWaystone.Waystone.MonsterLevel != zone.AreaLevel) return null;
+
+            var waystone = checkedWaystone.Waystone;
+            checkedWaystone = null;
+            return waystone;
+        }
+    }
+
     private MapRun NewRun(ZoneLoaded zone) => new()
     {
         Id = string.Create(CultureInfo.InvariantCulture, $"{zone.Seed}-{zone.Timestamp}"),
+        Waystone = TakeWaystoneFor(zone),
         AreaId = zone.AreaId,
         AreaLevel = zone.AreaLevel,
         Seed = zone.Seed,

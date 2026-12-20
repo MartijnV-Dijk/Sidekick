@@ -1,0 +1,18 @@
+@using Sidekick.Game.Parser.Items
+
+@* Sits in Sidekick's item overlay: a waystone the player price checks is remembered for the next map run, from the
+   item the price check already copied. It shows nothing. *@
+
+@inject IClientLogFollower ClientLogFollower
+
+@code {
+
+    [CascadingParameter]
+    public Item? Item { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (Item != null && WaystoneReader.FromItem(Item) is { } waystone) ClientLogFollower.RememberCheckedWaystone(waystone);
+    }
+
+}

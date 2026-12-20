@@ -1,4 +1,5 @@
 using Sidekick.Common.Initialization;
+using Sidekick.Modules.Exellion.MapRuns.Runs;
 
 namespace Sidekick.Modules.Exellion.MapRuns.ClientLog;
 
@@ -14,4 +15,9 @@ public interface IClientLogFollower : IInitializableService
     /// </summary>
     /// <returns>Null when there is no Client.txt to read yet.</returns>
     Task<ClientLogImport?> ImportAsync();
+
+    /// <summary>
+    /// Attaches the waystone to the next map run at its monster level, if that run starts within 30 minutes.
+    /// </summary>
+    void RememberCheckedWaystone(Waystone waystone);
 }

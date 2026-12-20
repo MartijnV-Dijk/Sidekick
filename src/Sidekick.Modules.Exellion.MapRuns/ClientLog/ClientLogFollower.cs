@@ -62,6 +62,9 @@ public sealed class ClientLogFollower(
         }
     });
 
+    public void RememberCheckedWaystone(Waystone waystone) =>
+        recorder.RememberCheckedWaystone(waystone, timeProvider.GetUtcNow().ToUnixTimeMilliseconds());
+
     internal async Task ReadNewLinesAsync(CancellationToken cancellationToken)
     {
         await reading.WaitAsync(cancellationToken);

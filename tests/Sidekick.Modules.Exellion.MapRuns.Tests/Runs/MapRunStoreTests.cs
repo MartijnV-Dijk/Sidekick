@@ -11,6 +11,8 @@ public sealed class MapRunStoreTests : IDisposable
 
     private const string ExellionLineWithWaystoneAndLoot = """{"id":"4292206200-1797725768000","waystone":{"name":"Waystone (Tier 15)","tier":15,"monsterLevel":80,"rarity":"Rare","isCorrupted":false,"modifiers":[{"matcher":"#% more Monster Life","roll":20}]},"areaId":"MapChannel","areaLevel":80,"seed":4292206200,"character":null,"startedAt":1797725768000,"lastActiveAt":1797725900000,"activeMs":132000,"entries":1,"deaths":0,"sideAreas":[],"finished":false,"loot":[{"name":"Atziri's Vow","stackSize":1,"divineValue":0.05,"currency":{"abbrev":"ex","perDivine":412.5},"addedAt":1797725800000}]}""";
 
+    private const string ExellionLineWithEveryWaystoneDetail = """{"id":"4292206200-1797725768000","waystone":{"name":"Waystone (Tier 14)","tier":14,"monsterLevel":78,"rarity":"Rare","isCorrupted":true,"itemRarity":52,"packSize":9,"monsterRarity":23,"dropChance":95,"revives":0,"modifiers":[{"matcher":"#% more Monster Life","roll":20},{"matcher":"Players are periodically Cursed with Elemental Weakness"},{"matcher":"#% less effect of Curses on Monsters","roll":40},{"matcher":"Monsters have #% increased Critical Hit Chance","roll":2.5}]},"areaId":"MapChannel","areaLevel":80,"seed":4292206200,"character":null,"startedAt":1797725768000,"lastActiveAt":1797726162000,"activeMs":394000,"entries":2,"deaths":0,"sideAreas":["Abyss_Depths3"],"finished":true}""";
+
     private readonly TemporaryFolder folder = new();
     private readonly string filePath;
     private readonly MapRunStore store;
@@ -49,6 +51,45 @@ public sealed class MapRunStoreTests : IDisposable
         store.Record([Channel()]);
 
         Assert.Equal([ExellionLine], Lines());
+    }
+
+    [Fact]
+    public void WritesAWaystoneExactlyAsExellionDoes()
+    {
+        var waystone = new Waystone
+        {
+            Name = "Waystone (Tier 14)",
+            Tier = 14,
+            MonsterLevel = 78,
+            Rarity = "Rare",
+            IsCorrupted = true,
+            ItemRarity = 52,
+            PackSize = 9,
+            MonsterRarity = 23,
+            DropChance = 95,
+            Revives = 0,
+            Modifiers =
+            [
+                new WaystoneModifier("#% more Monster Life", 20),
+                new WaystoneModifier("Players are periodically Cursed with Elemental Weakness", null),
+                new WaystoneModifier("#% less effect of Curses on Monsters", 40),
+                new WaystoneModifier("Monsters have #% increased Critical Hit Chance", 2.5),
+            ],
+        };
+
+        store.Record([Channel() with { Waystone = waystone }]);
+
+        Assert.Equal([ExellionLineWithEveryWaystoneDetail], Lines());
+    }
+
+    [Fact]
+    public void ReadsAWaystoneExellionWroteWithoutChangingIt()
+    {
+        File.WriteAllText(filePath, ExellionLineWithEveryWaystoneDetail + "\n");
+
+        store.Record([Channel()]);
+
+        Assert.Equal([ExellionLineWithEveryWaystoneDetail], Lines());
     }
 
     [Fact]
