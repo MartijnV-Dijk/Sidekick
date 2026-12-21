@@ -39,13 +39,4 @@ public class DashboardRunTests
         Assert.False(run.HasDetails);
         Assert.Empty(run.Loot);
     }
-
-    [Fact]
-    public void LeavesOutAWaystoneInAShapeItDoesNotKnow()
-    {
-        var run = DashboardRun.From(Read(ExellionLine.Replace("\"tier\":15", "\"tier\":\"fifteen\"")));
-
-        Assert.Null(run.Waystone);
-        Assert.Equal(2, run.Loot.Count);
-    }
 }

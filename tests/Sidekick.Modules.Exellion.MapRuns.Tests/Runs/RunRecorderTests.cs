@@ -199,4 +199,89 @@ public class RunRecorderTests
 
         Assert.Equal(firstRun.Id, replayedRun.Id);
     }
+
+    private static readonly Waystone Tier15 = new()
+    {
+        Name = "Waystone (Tier 15)",
+        Tier = 15,
+        MonsterLevel = 79,
+        Rarity = "Rare",
+        IsCorrupted = false,
+        Modifiers = [new WaystoneModifier("#% more Monster Life", 20)],
+    };
+
+    [Fact]
+    public void AttachesTheWaystoneCheckedBeforeTheMapToThatRun()
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(-1));
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, 79)));
+
+        Assert.Same(Tier15, run.Waystone);
+    }
+
+    [Fact]
+    public void AttachesTheWaystoneToAnIrradiatedMapOneLevelAbove()
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(-1));
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, 80)));
+
+        Assert.Same(Tier15, run.Waystone);
+    }
+
+    [Theory]
+    [InlineData(78)]
+    [InlineData(81)]
+    public void IgnoresAWaystoneWhoseMonsterLevelDoesNotFitTheMap(int areaLevel)
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(-1));
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, areaLevel)));
+
+        Assert.Null(run.Waystone);
+    }
+
+    [Fact]
+    public void IgnoresAWaystoneCheckedMoreThan30MinutesBefore()
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(-31));
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, 79)));
+
+        Assert.Null(run.Waystone);
+    }
+
+    [Fact]
+    public void AttachesAWaystoneCheckedWithinTheSecondTheLogRoundsTheEntryDownTo()
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(0) + 999);
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, 79)));
+
+        Assert.Same(Tier15, run.Waystone);
+    }
+
+    [Fact]
+    public void DoesNotAttachToOlderRunsReplayedFromTheLog()
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(60));
+
+        var run = Assert.Single(Feed(Zone(0, "MapSwampTower", 2220311282, 79)));
+
+        Assert.Null(run.Waystone);
+    }
+
+    [Fact]
+    public void UsesEachCheckedWaystoneForOneRunOnly()
+    {
+        recorder.RememberCheckedWaystone(Tier15, At(-1));
+
+        var runs = Feed(
+            Zone(0, "MapSwampTower", 2220311282, 79),
+            Hideout(5),
+            Zone(6, "MapAugury", 118237127, 79));
+
+        Assert.Equal([15, null], runs.Select(run => run.Waystone?.Tier));
+    }
 }

@@ -21,6 +21,7 @@
     <ProjectReference Include="..\Sidekick.Common.Platform\Sidekick.Common.Platform.csproj" />
     <ProjectReference Include="..\Sidekick.Modules.RegexHotkeys\Sidekick.Modules.RegexHotkeys.csproj" />
     <ProjectReference Include="..\Sidekick.Modules.Exellion.UpgradeCheck\Sidekick.Modules.Exellion.UpgradeCheck.csproj" />
+    <ProjectReference Include="..\Sidekick.Modules.Exellion.MapRuns\Sidekick.Modules.Exellion.MapRuns.csproj" />
   </ItemGroup>
 
 </Project>

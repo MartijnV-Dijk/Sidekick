@@ -22,8 +22,8 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 - `Sidekick.slnx`: the Exellion projects and their tests.
 - `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
 - `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard).
-- `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: a reference to the upgrade check module.
-- `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay.
+- `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: references to the upgrade check and map runs modules.
+- `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay, and `<WaystoneCapture/>`, which remembers a price checked waystone for the next map run.
 - `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check and map runs settings. Plain English text, since Sidekick's shared strings would need upstream translations.
 - `src/Sidekick.Avalonia/App.axaml.cs`: the "Map run dashboard" tray item, which opens `/dashboard` in the default browser. Plain English text, like the settings links.
 
