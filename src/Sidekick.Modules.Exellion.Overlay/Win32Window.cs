@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Avalonia;
 
-namespace Sidekick.Modules.Exellion.Overlay.Loot;
+namespace Sidekick.Modules.Exellion.Overlay;
 
 [SupportedOSPlatform("windows")]
 internal static class Win32Window

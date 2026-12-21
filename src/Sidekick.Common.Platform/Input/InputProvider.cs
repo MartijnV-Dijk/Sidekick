@@ -592,6 +592,14 @@ public class InputProvider
             return;
         }
 
+        OnKeybindPressed(args, key);
+    }
+
+    /// <summary>
+    /// Mouse side buttons come here too, so they work as hotkeys and can be recorded like keys.
+    /// </summary>
+    private void OnKeybindPressed(HookEventArgs args, string key)
+    {
         // Transfer the event key to a string to compare to settings
         var str = new StringBuilder();
         if ((args.RawEvent.Mask & EventMask.Meta) > 0)
@@ -769,11 +777,23 @@ public class InputProvider
         MousePositionY = e.Data.Y;
     }
 
-    private void OnMousePressed(object? sender, MouseHookEventArgs e)
+    private static readonly Dictionary<MouseButton, string> MouseButtonKeys = new()
+    {
+        { MouseButton.Button4, "Mouse4" },
+        { MouseButton.Button5, "Mouse5" },
+    };
+
+    internal void OnMousePressed(object? sender, MouseHookEventArgs e)
     {
         MousePositionX = e.Data.X;
         MousePositionY = e.Data.Y;
         OnMouseDown?.Invoke(e.Data.X, e.Data.Y);
+
+        if (!Enabled
+            || !MouseButtonKeys.TryGetValue(e.Data.Button, out var key)
+            || processProvider is { IsPathOfExileInFocus: false, IsSidekickInFocus: false }) return;
+
+        OnKeybindPressed(e, key);
     }
 
     private void OnMouseWheel(object? sender, MouseWheelHookEventArgs args)

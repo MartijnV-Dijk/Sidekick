@@ -39,6 +39,8 @@ public sealed class ClientLogFollower(
 
     public string? FollowedPath { get; private set; }
 
+    public event Action? AreaEntered;
+
     public Task Initialize()
     {
         following ??= FollowAsync(stopping.Token);
@@ -170,6 +172,7 @@ public sealed class ClientLogFollower(
         stream.Position = offset;
         var isPathOfExile2 = await settingsService.GetGameAsync() == GameType.Poe2;
         var changedRuns = new Dictionary<string, MapRun>();
+        var enteredArea = false;
         var buffer = new byte[ChunkSize];
         int bytesRead;
         while ((bytesRead = await stream.ReadAsync(buffer, cancellationToken)) > 0)
@@ -182,6 +185,8 @@ public sealed class ClientLogFollower(
                 var logEvent = parser.Parse(line);
                 if (logEvent == null) continue;
 
+                enteredArea |= logEvent is ZoneLoaded;
+
                 foreach (var run in recorder.Handle(logEvent))
                 {
                     changedRuns[run.Id] = run;
@@ -190,6 +195,7 @@ public sealed class ClientLogFollower(
         }
 
         store.Record(changedRuns.Values);
+        if (enteredArea) AreaEntered?.Invoke();
         return changedRuns.Count;
     }
 

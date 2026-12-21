@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Sidekick.Modules.Exellion.MapRuns\Sidekick.Modules.Exellion.MapRuns.csproj" />
+    <ProjectReference Include="..\Sidekick.Modules.Exellion.PriceTags\Sidekick.Modules.Exellion.PriceTags.csproj" />
   </ItemGroup>
 
 </Project>

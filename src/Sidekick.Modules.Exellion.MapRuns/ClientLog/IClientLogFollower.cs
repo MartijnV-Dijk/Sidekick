@@ -12,6 +12,11 @@ public interface IClientLogFollower : IInitializableService
     string? FollowedPath { get; }
 
     /// <summary>
+    /// Raised after reading new lines in which the game loaded an area, on a background thread.
+    /// </summary>
+    event Action? AreaEntered;
+
+    /// <summary>
     /// Records every run in the whole Client.txt, then keeps following it.
     /// </summary>
     /// <returns>Null when there is no Client.txt to read yet.</returns>

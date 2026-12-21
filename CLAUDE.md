@@ -10,9 +10,9 @@ Sidekick's own conventions are in `AGENTS.md` and apply here too.
 
 - `src/Sidekick.*`: Sidekick's projects, see `AGENTS.md`. Change them only through the seams listed below.
 - `src/Sidekick.Modules.Exellion.*`: one project per Exellion feature, each with its own `StartupExtensions.cs`, pages and localization.
-- `src/Sidekick.Modules.Exellion.Overlay`: the Avalonia windows Exellion shows over the game (the loot toast), so the feature projects stay free of Avalonia. Only the desktop app references it.
+- `src/Sidekick.Modules.Exellion.Overlay`: the Avalonia windows Exellion shows over the game (the loot toast and the price tags), so the feature projects stay free of Avalonia. Only the desktop app references it.
 - `tests/Sidekick.Modules.Exellion.*.Tests`: their tests.
-- `tests/Sidekick.Modules.Exellion.Testing`: helpers the Exellion test projects share (`ComponentTestContext`, `Query`, `ReadableText`, `TemporaryFolder`).
+- `tests/Sidekick.Modules.Exellion.Testing`: helpers the Exellion test projects share (`ComponentTestContext`, `ManualTimeProvider`, `Query`, `ReadableText`, `TemporaryFolder`).
 - `pob/`: headless Path of Building worker (`worker.lua`) and its setup script, copied unchanged from Exellion. Read `pob/README.md` before touching it.
 
 ## Upstream files this fork changes
@@ -22,12 +22,13 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 - `LICENSE`: the fork's copyright line.
 - `Sidekick.slnx`: the Exellion projects and their tests.
 - `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
-- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard).
+- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard, price tags).
 - `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: references to the upgrade check and map runs modules.
 - `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay, `<WaystoneCapture/>`, which remembers a price checked waystone for the next map run, and `<TabletCapture/>`, which does the same for tablets.
-- `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check and map runs settings. Plain English text, since Sidekick's shared strings would need upstream translations.
+- `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check, map runs and price tags settings. Plain English text, since Sidekick's shared strings would need upstream translations.
 - `src/Sidekick.Avalonia/App.axaml.cs`: the "Map run dashboard" tray item, which opens `/dashboard` in the default browser (plain English text, like the settings links), and the `AddSidekickExellionOverlay` call.
 - `src/Sidekick.Avalonia/Sidekick.Avalonia.csproj`: a reference to the overlay project.
+- `src/Sidekick.Common.Platform/Input/InputProvider.cs`: mouse side buttons (`Mouse4`, `Mouse5`, with modifiers) as hotkeys. `OnMousePressed` hands them to `OnKeybindPressed`, the keyboard path's second half split off, so they run hotkeys and record in the settings like keys. `OnMousePressed` is internal for `MouseButtonKeybindTests`.
 
 ## Rules of the game
 

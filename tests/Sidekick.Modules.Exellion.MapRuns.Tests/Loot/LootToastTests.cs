@@ -1,4 +1,5 @@
 using Sidekick.Modules.Exellion.MapRuns.Loot;
+using Sidekick.Modules.Exellion.Testing;
 using Xunit;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Tests.Loot;

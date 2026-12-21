@@ -1,0 +1,18 @@
+@page "/settings/price-tags"
+@using Sidekick.Common.Ui.Menu
+
+<LayoutMenu>
+    <LeftContent>
+        <SidekickSettingsMenu />
+    </LeftContent>
+    <ChildContent>
+        <AppContainer>
+            <FormFieldset Legend="@Resources.Price_Tags">
+                <SettingKeybindEditor SettingKey="@PriceTagSettingKeys.KeyPinPriceTag" Label="@Resources.Key_Pin_Price_Tag"/>
+                <TextCaption>@Resources.Key_Pin_Price_Tag_Help</TextCaption>
+            </FormFieldset>
+        </AppContainer>
+    </ChildContent>
+</LayoutMenu>
+
+@inject IStringLocalizer<PriceTagsResources> Resources
