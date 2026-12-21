@@ -24,6 +24,7 @@ using Sidekick.Modules.Chat;
 using Sidekick.Modules.Development;
 using Sidekick.Modules.Exellion.Dashboard;
 using Sidekick.Modules.Exellion.MapRuns;
+using Sidekick.Modules.Exellion.NinjaPrices;
 using Sidekick.Modules.Exellion.PriceTags;
 using Sidekick.Modules.Exellion.UpgradeCheck;
 using Sidekick.Modules.General;
@@ -136,6 +137,7 @@ public class ServerAppHost(SidekickApplicationType applicationType) : IDisposabl
             .AddSidekickExellionMapRuns()
             .AddSidekickExellionDashboard()
             .AddSidekickExellionPriceTags()
+            .AddSidekickExellionNinjaPrices()
 
             // Platform needs to be at the end
             .AddSidekickCommonPlatform();

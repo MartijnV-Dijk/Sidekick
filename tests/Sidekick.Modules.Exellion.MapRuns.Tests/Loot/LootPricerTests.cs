@@ -93,6 +93,23 @@ public class LootPricerTests
     }
 
     [Fact]
+    public async Task HasNoPriceWhenTheStashOverviewSaysZero()
+    {
+        stash.Setup(x => x.GetInfo(It.IsAny<Item>())).ReturnsAsync(
+        [
+            new NinjaStash(new ApiStashLine(), new ApiStashOverview())
+            {
+                DetailsUrl = null,
+                Item = new NinjaStashItem { DetailsId = "gloom-loop", Type = "UniqueAccessory" },
+            },
+        ]);
+
+        var price = await pricer.PriceAsync(Unique());
+
+        Assert.Null(price.DivineValue);
+    }
+
+    [Fact]
     public async Task HasNoPriceWhenPoeNinjaHasNone()
     {
         var price = await pricer.PriceAsync(Unique());
