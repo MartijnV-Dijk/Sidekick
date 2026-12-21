@@ -69,6 +69,21 @@ public sealed class ClientLogFollower(
     public void RememberCheckedTablet(CheckedTablet checkedTablet) =>
         recorder.RememberCheckedTablet(checkedTablet, timeProvider.GetUtcNow().ToUnixTimeMilliseconds());
 
+    public async Task<MapRun?> AddLootAsync(LootItem loot)
+    {
+        await reading.WaitAsync();
+        try
+        {
+            var run = recorder.AddLoot(loot);
+            if (run != null) store.Record([run]);
+            return run;
+        }
+        finally
+        {
+            reading.Release();
+        }
+    }
+
     internal async Task ReadNewLinesAsync(CancellationToken cancellationToken)
     {
         await reading.WaitAsync(cancellationToken);

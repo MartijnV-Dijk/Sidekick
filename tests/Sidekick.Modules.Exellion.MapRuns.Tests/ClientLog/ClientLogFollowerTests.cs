@@ -153,4 +153,26 @@ public sealed class ClientLogFollowerTests : IDisposable
         Assert.Equal(0, import?.RunCount);
         Assert.Empty(RecordedAreas());
     }
+
+    [Fact]
+    public async Task SavesLootOnTheMapTheGameLogged()
+    {
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+        File.AppendAllText(logPath, SecondMap);
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+
+        var run = await follower.AddLootAsync(new LootItem("Divine Orb", 1, 1, null, 1797725800000));
+
+        Assert.Equal("MapExcavation", run?.AreaId);
+        Assert.EndsWith(""","loot":[{"name":"Divine Orb","stackSize":1,"divineValue":1,"currency":null,"addedAt":1797725800000}]}""", File.ReadAllLines(historyPath)[^1]);
+    }
+
+    [Fact]
+    public async Task HasNoRunForLootBeforeTheGameLoggedAMap()
+    {
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+
+        Assert.Null(await follower.AddLootAsync(new LootItem("Divine Orb", 1, 1, null, 1797725800000)));
+        Assert.False(File.Exists(historyPath));
+    }
 }

@@ -97,8 +97,20 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
     private static MapRun KeepAddedDetails(MapRun incoming, MapRun stored) => incoming with
     {
         Waystone = incoming.Waystone ?? stored.Waystone,
-        Loot = incoming.Loot ?? stored.Loot,
+        Loot = MergeLoot(stored.Loot, incoming.Loot),
     };
+
+    /// <summary>
+    /// Exellion keeps the live run's loot, which always holds the stored loot when one app runs. The recorder forgets
+    /// loot when an import replays the log, and Exellion's loot never reaches this recorder, so the lists are merged
+    /// rather than replaced.
+    /// </summary>
+    private static IReadOnlyList<LootItem>? MergeLoot(IReadOnlyList<LootItem>? stored, IReadOnlyList<LootItem>? incoming)
+    {
+        if (stored == null || incoming == null) return incoming ?? stored;
+
+        return stored.Union(incoming).OrderBy(loot => loot.AddedAt).ToList();
+    }
 
     private void Append(string path, string lines)
     {

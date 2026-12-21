@@ -27,4 +27,10 @@ public interface IClientLogFollower : IInitializableService
     /// the ones remembered before, and a tablet checked inside a map is taken for loot and ignored.
     /// </summary>
     void RememberCheckedTablet(CheckedTablet checkedTablet);
+
+    /// <summary>
+    /// Adds the loot to the map run you are in, or to the last one after you returned to the hideout, and saves it.
+    /// </summary>
+    /// <returns>The run with the loot, or null when no map was entered since Sidekick started.</returns>
+    Task<MapRun?> AddLootAsync(LootItem loot);
 }

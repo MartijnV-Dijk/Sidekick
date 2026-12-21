@@ -138,6 +138,27 @@
   <data name="Imported" xml:space="preserve">
     <value>Found {0} map runs in Client.txt.</value>
   </data>
+  <data name="Loot" xml:space="preserve">
+    <value>Loot</value>
+  </data>
+  <data name="Key_Log_Loot" xml:space="preserve">
+    <value>Add item to loot</value>
+  </data>
+  <data name="Key_Log_Loot_Help" xml:space="preserve">
+    <value>Hover an item you picked up and press this to add it, with its price, to your current or last map run on the dashboard. Stacks count in full.</value>
+  </data>
+  <data name="Loot_Added" xml:space="preserve">
+    <value>{0} added to {1}: {2}</value>
+  </data>
+  <data name="Loot_No_Price" xml:space="preserve">
+    <value>no price found</value>
+  </data>
+  <data name="Loot_No_Run" xml:space="preserve">
+    <value>No map run yet to add this to. Enter a map first.</value>
+  </data>
+  <data name="Loot_Unreadable" xml:space="preserve">
+    <value>Could not read this item.</value>
+  </data>
   <data name="Import_Failed" xml:space="preserve">
     <value>Could not read Client.txt: {0}</value>
   </data>

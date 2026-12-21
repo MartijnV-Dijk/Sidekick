@@ -15,7 +15,7 @@
             }
             else
             {
-                <span class="whitespace-nowrap tabular-nums text-yellow-300">@LootValue.Format(LootValue.Divines(item), item.Currency)</span>
+                <span class="whitespace-nowrap tabular-nums text-yellow-300">@DivineAmount.Format(item.TotalDivines(), item.Currency)</span>
             }
         </li>
     }

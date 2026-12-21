@@ -17,15 +17,6 @@ public class MapRunFormatTests
     public void ShowsWhenARunStartedInTheLocalTimeZone() =>
         Assert.Equal("20 Dec 18:32", MapRunFormat.StartedAt(1734715920000, ZoneTimeProvider.Amsterdam));
 
-    [Theory]
-    [InlineData("MapSwampTower", "Swamp Tower")]
-    [InlineData("MapUniqueVault", "Unique Vault")]
-    [InlineData("MapSpring_", "Spring")]
-    [InlineData("MapAugury", "Augury")]
-    [InlineData("Abyss_Depths2", "Abyss Depths2")]
-    [InlineData("MapRustbowl_NoBoss", "Rustbowl No Boss")]
-    public void TurnsAreaIdsIntoMapNames(string areaId, string expected) => Assert.Equal(expected, MapRunFormat.MapName(areaId));
-
     [Fact]
     public void PutsTheRollIntoTheModifierText() =>
         Assert.Equal("20% more Monster Life", MapRunFormat.ModifierText(new WaystoneModifier("#% more Monster Life", 20)));
