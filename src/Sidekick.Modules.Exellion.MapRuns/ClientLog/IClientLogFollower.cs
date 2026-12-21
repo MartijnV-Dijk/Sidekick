@@ -20,4 +20,10 @@ public interface IClientLogFollower : IInitializableService
     /// Attaches the waystone to the next map run at its monster level or one above, if that run starts within 30 minutes.
     /// </summary>
     void RememberCheckedWaystone(Waystone waystone);
+
+    /// <summary>
+    /// Adds the loot to the map run you are in, or to the last one after you returned to the hideout, and saves it.
+    /// </summary>
+    /// <returns>The run with the loot, or null when no map was entered since Sidekick started.</returns>
+    Task<MapRun?> AddLootAsync(LootItem loot);
 }

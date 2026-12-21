@@ -68,6 +68,7 @@
     <Project Path="src/Sidekick.Modules.Chat/Sidekick.Modules.Chat.csproj" />
     <Project Path="src/Sidekick.Modules.Exellion.Dashboard/Sidekick.Modules.Exellion.Dashboard.csproj" />
     <Project Path="src/Sidekick.Modules.Exellion.MapRuns/Sidekick.Modules.Exellion.MapRuns.csproj" />
+    <Project Path="src/Sidekick.Modules.Exellion.Overlay/Sidekick.Modules.Exellion.Overlay.csproj" />
     <Project Path="src/Sidekick.Modules.Exellion.UpgradeCheck/Sidekick.Modules.Exellion.UpgradeCheck.csproj" />
     <Project Path="src/Sidekick.Modules.Development/Sidekick.Modules.Development.csproj">
       <BuildType Solution="Linux-Debug|Any CPU" Project="Debug" />

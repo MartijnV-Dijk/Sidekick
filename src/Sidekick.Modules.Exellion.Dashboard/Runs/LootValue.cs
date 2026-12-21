@@ -1,4 +1,3 @@
-using System.Globalization;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
 
 namespace Sidekick.Modules.Exellion.Dashboard.Runs;
@@ -10,9 +9,7 @@ public static class LootValue
 {
     private const double HourMs = 3_600_000;
 
-    public static double Divines(LootItem loot) => (loot.DivineValue ?? 0) * loot.StackSize;
-
-    public static double RunDivines(DashboardRun run) => run.Loot.Sum(Divines);
+    public static double RunDivines(DashboardRun run) => run.Loot.Sum(loot => loot.TotalDivines());
 
     /// <summary>
     /// The exchange rate logged most recently, which is the closest to today's.
@@ -34,17 +31,5 @@ public static class LootValue
         if (activeMs == 0) return null;
 
         return runsWithLoot.Sum(RunDivines) / activeMs * HourMs;
-    }
-
-    /// <summary>
-    /// Values under a divine read better in the smaller currency, like 12 ex rather than 0.03 div.
-    /// </summary>
-    public static string Format(double divines, LootCurrency? currency)
-    {
-        if (currency == null || divines >= 1) return $"{divines.ToString("F2", CultureInfo.InvariantCulture)} div";
-
-        var currencyValue = divines * currency.PerDivine;
-        var format = currencyValue >= 10 ? "F0" : "F1";
-        return $"{currencyValue.ToString(format, CultureInfo.InvariantCulture)} {currency.Abbrev}";
     }
 }

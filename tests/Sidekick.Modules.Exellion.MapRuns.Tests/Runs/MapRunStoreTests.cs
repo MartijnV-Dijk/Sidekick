@@ -93,6 +93,45 @@ public sealed class MapRunStoreTests : IDisposable
     }
 
     [Fact]
+    public void WritesLootExactlyAsExellionDoes()
+    {
+        LootItem[] loot =
+        [
+            new("Exalted Orb", 12, 0.0025, new LootCurrency("ex", 412.5), 1797725800000),
+            new("Transmutation Orb", 40, 0.000025, new LootCurrency("ex", 412.5), 1797725810000),
+            new("Gloom Loop", 1, null, null, 1797725850000),
+        ];
+
+        store.Record([Channel() with { Loot = loot }]);
+
+        Assert.Equal(
+            """{"id":"4292206200-1797725768000","areaId":"MapChannel","areaLevel":80,"seed":4292206200,"character":null,"startedAt":1797725768000,"lastActiveAt":1797726162000,"activeMs":394000,"entries":2,"deaths":0,"sideAreas":["Abyss_Depths3"],"finished":true,"loot":[{"name":"Exalted Orb","stackSize":12,"divineValue":0.0025,"currency":{"abbrev":"ex","perDivine":412.5},"addedAt":1797725800000},{"name":"Transmutation Orb","stackSize":40,"divineValue":0.000025,"currency":{"abbrev":"ex","perDivine":412.5},"addedAt":1797725810000},{"name":"Gloom Loop","stackSize":1,"divineValue":null,"currency":null,"addedAt":1797725850000}]}""",
+            Assert.Single(Lines()));
+    }
+
+    [Fact]
+    public void KeepsTheLootStoredBeforeAnImportWhenMoreIsAdded()
+    {
+        File.WriteAllText(filePath, ExellionLineWithWaystoneAndLoot + "\n");
+        var divine = new LootItem("Divine Orb", 1, 1, new LootCurrency("ex", 412.5), 1797725900000);
+
+        store.Record([Channel() with { Loot = [divine] }]);
+
+        Assert.Equal(["Atziri's Vow", "Divine Orb"], store.ReadAll().Single().Loot!.Select(item => item.Name));
+    }
+
+    [Fact]
+    public void AddsLootOnlyOnceWhenTheLiveRunAlreadyHasTheStoredLoot()
+    {
+        var vow = new LootItem("Atziri's Vow", 1, 0.05, new LootCurrency("ex", 412.5), 1797725800000);
+        store.Record([Channel() with { Loot = [vow] }]);
+
+        store.Record([Channel() with { Loot = [vow, vow with { AddedAt = 1797725900000 }] }]);
+
+        Assert.Equal(2, store.ReadAll().Single().Loot!.Count);
+    }
+
+    [Fact]
     public void WritesNothingWhenTheRunDidNotChange()
     {
         File.WriteAllText(filePath, ExellionLine + "\n");
