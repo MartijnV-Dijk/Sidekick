@@ -162,4 +162,7 @@
   <data name="Import_Failed" xml:space="preserve">
     <value>Could not read Client.txt: {0}</value>
   </data>
+  <data name="Marks_Help" xml:space="preserve">
+    <value>Click a modifier to mark it deadly, then warning, then good, then unmarked. Your marks show on every waystone and tablet you check.</value>
+  </data>
 </root>

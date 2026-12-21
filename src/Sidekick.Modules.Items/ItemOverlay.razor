@@ -16,6 +16,7 @@
 @using Sidekick.Modules.Items.Wiki
 @using Sidekick.Modules.Items.Trade
 @using Sidekick.Modules.Exellion.UpgradeCheck.Overlay
+@using Sidekick.Modules.Exellion.MapRuns.Marks
 @using Sidekick.Modules.Exellion.MapRuns.Tablets
 @using Sidekick.Modules.Exellion.MapRuns.Waystones
 
@@ -66,7 +67,8 @@
                     @switch (TabList?.SelectedTab)
                     {
                         case "area":
-                            <AreaResult/> break;
+                            <AreaResult/>
+                            <MarkedModifiers/> break;
                         case "trade":
                             <TradeResult/> break;
                         case "exchange":
