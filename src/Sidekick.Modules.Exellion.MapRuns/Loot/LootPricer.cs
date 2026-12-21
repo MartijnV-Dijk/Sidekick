@@ -16,19 +16,19 @@ public sealed class LootPricer(
     ItemDefinitionProvider itemDefinitionProvider) : ILootPricer
 {
     private const string DivineId = "divine";
-    private const string ExaltedId = "exalted";
+    private const string ChaosId = "chaos";
 
     /// <summary>
-    /// Exellion writes small values in exalted orbs by default.
+    /// The abbreviation Exellion writes when its core currency is set to chaos, so Exellion reads the loot back unchanged.
     /// </summary>
-    private const string ExaltedAbbrev = "ex";
+    private const string ChaosAbbrev = "c";
 
     public async Task<LootPrice> PriceAsync(Item item)
     {
         var divineValue = item.InvariantDefinition?.NinjaExchangeItems is { Count: > 0 }
             ? TradeValue(await exchangeProvider.GetInfo(item), DivineId)
             : await StashDivineValueAsync(item);
-        return new LootPrice(divineValue, await ExaltedCurrencyAsync());
+        return new LootPrice(divineValue, await ChaosCurrencyAsync());
     }
 
     private async Task<double?> StashDivineValueAsync(Item item)
@@ -37,11 +37,11 @@ public sealed class LootPricer(
         return stash == null ? null : (double)stash.DivineValue;
     }
 
-    private async Task<LootCurrency?> ExaltedCurrencyAsync()
+    private async Task<LootCurrency?> ChaosCurrencyAsync()
     {
         var divineOrb = itemDefinitionProvider.InvariantDictionary.GetValueOrDefault(DivineId);
-        var exaltedPerDivine = TradeValue(await exchangeProvider.GetInfo(divineOrb), ExaltedId);
-        return exaltedPerDivine == null ? null : new LootCurrency(ExaltedAbbrev, exaltedPerDivine.Value);
+        var chaosPerDivine = TradeValue(await exchangeProvider.GetInfo(divineOrb), ChaosId);
+        return chaosPerDivine == null ? null : new LootCurrency(ChaosAbbrev, chaosPerDivine.Value);
     }
 
     private static double? TradeValue(List<NinjaCurrency> currencies, string currencyId)

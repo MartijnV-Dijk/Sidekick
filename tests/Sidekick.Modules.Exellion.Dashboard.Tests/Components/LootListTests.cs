@@ -27,7 +27,7 @@ public class LootListTests
         var list = Render(context);
 
         Assert.Equal(["Exalted Orb", "Divine Orb", "Gloom Loop"], list.QueryAll("li > span:first-child").Select(name => name.FirstChild!.TextContent.Trim()));
-        Assert.Equal(["12 ex", "1.00 div", "no price"], list.QueryAll("li > span:last-child").Select(value => value.ReadableText()));
+        Assert.Equal(["3.0 c · 0.12 div", "25 c · 1.00 div", "no price"], list.QueryAll("li > span:last-child").Select(value => value.ReadableText()));
     }
 
     [Fact]

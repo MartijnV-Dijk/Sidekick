@@ -79,7 +79,7 @@ public class RunHistoryTableTests
 
         var table = Render(context, Run(loot: [Divine(1), Divine(2)]));
 
-        Assert.Equal("2.00 div 2 items", Cells(table, 0)[4]);
+        Assert.Equal("50 c · 2.00 div 2 items", Cells(table, 0)[4]);
     }
 
     [Fact]
@@ -89,7 +89,7 @@ public class RunHistoryTableTests
 
         var table = Render(context, Run(loot: [Loot("Chaos Orb", stackSize: 4, divineValue: 0.004)]));
 
-        Assert.Equal("1.6 ex 1 item", Cells(table, 0)[4]);
+        Assert.Equal("0.40 c · 0.02 div 1 item", Cells(table, 0)[4]);
     }
 
     [Fact]
@@ -100,7 +100,7 @@ public class RunHistoryTableTests
 
         table.Query("button").Click();
 
-        Assert.Equal("1.00 div", table.Query("li > span:last-child").ReadableText());
+        Assert.Equal("25 c · 1.00 div", table.Query("li > span:last-child").ReadableText());
         Assert.Contains("Divine Orb", table.Query("li").TextContent);
     }
 }

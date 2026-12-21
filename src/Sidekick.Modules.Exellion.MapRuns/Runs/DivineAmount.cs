@@ -3,19 +3,27 @@ using System.Globalization;
 namespace Sidekick.Modules.Exellion.MapRuns.Runs;
 
 /// <summary>
-/// Loot values as Exellion writes them, so the toast and the dashboard show the same numbers as Exellion.
+/// Loot values for the toast and the dashboard: the loot's own currency, like chaos, with divines beside it.
 /// </summary>
 public static class DivineAmount
 {
     /// <summary>
-    /// Values under a divine read better in the smaller currency, like 12 ex rather than 0.03 div.
+    /// Keeps a number and its unit on one line, so a narrow dashboard tile wraps only between the two amounts.
     /// </summary>
+    private const char UnitSpace = '\u00a0';
+
     public static string Format(double divines, LootCurrency? currency)
     {
-        if (currency == null || divines >= 1) return $"{divines.ToString("F2", CultureInfo.InvariantCulture)} div";
+        var divineText = $"{divines.ToString("F2", CultureInfo.InvariantCulture)}{UnitSpace}div";
+        if (currency == null) return divineText;
 
         var currencyValue = divines * currency.PerDivine;
-        var format = currencyValue >= 10 ? "F0" : "F1";
-        return $"{currencyValue.ToString(format, CultureInfo.InvariantCulture)} {currency.Abbrev}";
+        var format = currencyValue switch
+        {
+            >= 10 => "F0",
+            >= 1 => "F1",
+            _ => "F2",
+        };
+        return $"{currencyValue.ToString(format, CultureInfo.InvariantCulture)}{UnitSpace}{currency.Abbrev} · {divineText}";
     }
 }

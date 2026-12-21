@@ -48,8 +48,8 @@ public class RunSummaryTests
 
         var summary = Render(context, Run(MapRun() with { ActiveMs = 30 * Minute }, loot: [Divine()]));
 
-        Assert.Equal("1.00 div", summary.ValueOf("Loot value"));
-        Assert.Equal("2.00 div", summary.ValueOf("Loot per map hour"));
+        Assert.Equal("25 c · 1.00 div", summary.ValueOf("Loot value"));
+        Assert.Equal("50 c · 2.00 div", summary.ValueOf("Loot per map hour"));
     }
 
     [Fact]
