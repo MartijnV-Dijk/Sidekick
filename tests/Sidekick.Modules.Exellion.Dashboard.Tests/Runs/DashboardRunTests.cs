@@ -39,4 +39,13 @@ public class DashboardRunTests
         Assert.False(run.HasDetails);
         Assert.Empty(run.Loot);
     }
+
+    [Fact]
+    public void HasDetailsForARunWithOnlyTablets()
+    {
+        var run = DashboardRun.From(Fixtures.MapRun() with { Tablets = [Fixtures.BreachTablet] });
+
+        Assert.True(run.HasDetails);
+        Assert.Equal([Fixtures.BreachTablet], run.Tablets);
+    }
 }

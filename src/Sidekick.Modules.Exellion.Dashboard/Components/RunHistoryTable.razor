@@ -38,6 +38,10 @@
                     <td class="py-1 pr-4">@run.AreaLevel</td>
                     <td class="py-1 pr-4">
                         <WaystoneCell Waystone="dashboardRun.Waystone"/>
+                        @if (dashboardRun.Tablets.Count > 0)
+                        {
+                            <span class="tablet-count block text-sm text-stone-500">@TabletCount(dashboardRun.Tablets.Count)</span>
+                        }
                     </td>
                     <td class="whitespace-nowrap py-1 pr-4">
                         @if (dashboardRun.Loot.Count > 0)
@@ -63,6 +67,10 @@
                                 @if (dashboardRun.Waystone != null)
                                 {
                                     <WaystoneDetails Waystone="dashboardRun.Waystone"/>
+                                }
+                                @if (dashboardRun.Tablets.Count > 0)
+                                {
+                                    <TabletDetails Tablets="dashboardRun.Tablets"/>
                                 }
                                 @if (dashboardRun.Loot.Count > 0)
                                 {
@@ -100,5 +108,7 @@
     }
 
     private string ItemCount(int count) => count == 1 ? Resources.Item_Count_One(count) : Resources.Item_Count_Other(count);
+
+    private string TabletCount(int count) => count == 1 ? Resources.Tablet_Count_One(count) : Resources.Tablet_Count_Other(count);
 
 }

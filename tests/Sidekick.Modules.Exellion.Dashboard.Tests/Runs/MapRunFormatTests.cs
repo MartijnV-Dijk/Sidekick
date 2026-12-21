@@ -28,4 +28,11 @@ public class MapRunFormatTests
     [Fact]
     public void ListsOnlyTheBonusesTheWaystoneHas() =>
         Assert.Equal("+52% rarity, +9% pack size", MapRunFormat.BonusSummary(Fixtures.RareTier14));
+
+    [Theory]
+    [InlineData("Unique", "text-orange-400")]
+    [InlineData("Rare", "text-yellow-300")]
+    [InlineData("Magic", "text-blue-300")]
+    [InlineData("Normal", "text-stone-300")]
+    public void ColoursEachRarityLikeTheGame(string rarity, string expected) => Assert.Equal(expected, MapRunFormat.RarityColour(rarity));
 }

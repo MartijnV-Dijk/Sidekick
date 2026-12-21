@@ -8,6 +8,7 @@ namespace Sidekick.Modules.Exellion.MapRuns.Runs;
 /// <summary>
 /// The run history file Exellion keeps: one JSON run per line, a run's latest line wins. Both apps append to it, so
 /// before writing, the store reads what the other app appended since, which keeps a waystone or loot Exellion added.
+/// Tablets go to a file of their own next to it, which Exellion never touches.
 /// </summary>
 public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
 {
@@ -24,6 +25,7 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
 
     private readonly OrderedDictionary<string, string> serializedRunById = new();
     private readonly Lock gate = new();
+    private readonly RunTabletsFile tabletsFile = new(Path.Combine(Path.GetDirectoryName(filePath)!, RunTabletsFile.FileName), logger);
     private long bytesRead;
 
     public static string ExellionFilePath { get; } = Path.Combine(
@@ -46,7 +48,10 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
         lock (gate)
         {
             ReadNewLines();
-            return serializedRunById.Values.Select(line => JsonSerializer.Deserialize<MapRun>(line, JsonOptions)!).ToList();
+            return serializedRunById.Values
+                .Select(line => JsonSerializer.Deserialize<MapRun>(line, JsonOptions)!)
+                .Select(run => run with { Tablets = tabletsFile.Find(run.Id) })
+                .ToList();
         }
     }
 
@@ -58,19 +63,28 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
             ReadNewLines();
 
             var newLines = new StringBuilder();
+            var newTabletLines = new StringBuilder();
             foreach (var incoming in runs)
             {
                 serializedRunById.TryGetValue(incoming.Id, out var storedLine);
                 var run = storedLine == null ? incoming : KeepAddedDetails(incoming, JsonSerializer.Deserialize<MapRun>(storedLine, JsonOptions)!);
+                var tabletLine = incoming.Tablets == null ? null : tabletsFile.Remember(run.Id, incoming.Tablets);
+                run = run with { Tablets = incoming.Tablets ?? tabletsFile.Find(run.Id) };
                 var serialized = JsonSerializer.Serialize(run, JsonOptions);
-                if (serialized == storedLine) continue;
+                if (serialized == storedLine && tabletLine == null) continue;
 
-                serializedRunById[run.Id] = serialized;
-                newLines.Append(serialized).Append('\n');
+                if (serialized != storedLine)
+                {
+                    serializedRunById[run.Id] = serialized;
+                    newLines.Append(serialized).Append('\n');
+                }
+
+                if (tabletLine != null) newTabletLines.Append(tabletLine).Append('\n');
                 recorded.Add(run);
             }
 
-            if (newLines.Length > 0) Append(newLines.ToString());
+            if (newLines.Length > 0) Append(filePath, newLines.ToString());
+            if (newTabletLines.Length > 0) Append(tabletsFile.FilePath, newTabletLines.ToString());
         }
 
         if (recorded.Count > 0) RunsRecorded?.Invoke(recorded);
@@ -78,7 +92,7 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
 
     /// <summary>
     /// Waystones and loot are added live and never appear in Client.txt, so a run rebuilt from the log must not wipe
-    /// them.
+    /// them. Tablets are kept the same way, from their own file.
     /// </summary>
     private static MapRun KeepAddedDetails(MapRun incoming, MapRun stored) => incoming with
     {
@@ -98,17 +112,17 @@ public sealed class MapRunStore(string filePath, ILogger<MapRunStore> logger)
         return stored.Union(incoming).OrderBy(loot => loot.AddedAt).ToList();
     }
 
-    private void Append(string lines)
+    private void Append(string path, string lines)
     {
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
-            using var stream = new FileStream(filePath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            using var stream = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
             stream.Write(Encoding.UTF8.GetBytes(lines));
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            logger.LogError(exception, "[MapRuns] Could not save runs to {FilePath}", filePath);
+            logger.LogError(exception, "[MapRuns] Could not save runs to {FilePath}", path);
         }
     }
 

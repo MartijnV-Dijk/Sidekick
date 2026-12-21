@@ -1,5 +1,6 @@
 using Sidekick.Modules.Exellion.MapRuns.ClientLog;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
+using Sidekick.Modules.Exellion.MapRuns.Tablets;
 using Xunit;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Tests.Runs;
@@ -283,6 +284,116 @@ public class RunRecorderTests
             Zone(6, "MapAugury", 118237127, 79));
 
         Assert.Equal([15, null], runs.Select(run => run.Waystone?.Tier));
+    }
+
+    private static readonly Tablet BreachTablet = new()
+    {
+        Name = "Mythic Anthem",
+        Type = "Breach Tablet",
+        Rarity = "Rare",
+        Modifiers = [new WaystoneModifier("Map contains # additional Rare Chests", 3)],
+    };
+
+    private static readonly Tablet IrradiatedTablet = new() { Type = "Irradiated Tablet", Rarity = "Magic", Modifiers = [] };
+
+    private void CheckTablet(Tablet tablet, int minute, int usesRemaining = 10) =>
+        recorder.RememberCheckedTablet(new CheckedTablet(tablet, usesRemaining), At(minute));
+
+    private static ZoneLoaded Map(int minute) => Zone(minute, "MapSwampTower", minute + 1);
+
+    private List<string[]?> TabletTypesPerRun(params ClientLogEvent[] events) =>
+        Feed(events).Select(run => run.Tablets?.Select(tablet => tablet.Type).ToArray()).ToList();
+
+    [Fact]
+    public void AttachesEveryTabletCheckedBeforeTheMap()
+    {
+        CheckTablet(BreachTablet, -2);
+        CheckTablet(IrradiatedTablet, -1);
+
+        var run = Assert.Single(Feed(Map(0)));
+
+        Assert.Equal([BreachTablet, IrradiatedTablet], run.Tablets);
+    }
+
+    [Fact]
+    public void KeepsTabletsOnTheNextMapsUntilTheirUsesRunOut()
+    {
+        CheckTablet(BreachTablet, -1, usesRemaining: 2);
+        CheckTablet(IrradiatedTablet, -1, usesRemaining: 3);
+
+        var tablets = TabletTypesPerRun(Map(0), Hideout(5), Map(10), Hideout(15), Map(20), Hideout(25), Map(30));
+
+        Assert.Equal(
+            [["Breach Tablet", "Irradiated Tablet"], ["Breach Tablet", "Irradiated Tablet"], ["Irradiated Tablet"], null],
+            tablets);
+    }
+
+    [Fact]
+    public void ReplacesTheTabletsWhenOthersAreCheckedAfterAMapStarted()
+    {
+        CheckTablet(BreachTablet, -1);
+        Feed(Map(0), Hideout(5));
+        CheckTablet(IrradiatedTablet, 6);
+
+        var tablets = TabletTypesPerRun(Map(10));
+
+        Assert.Equal([["Breach Tablet"], ["Irradiated Tablet"]], tablets);
+    }
+
+    [Fact]
+    public void CountsATabletCheckedTwiceOnceWithItsLatestUses()
+    {
+        CheckTablet(BreachTablet, -2, usesRemaining: 10);
+        CheckTablet(BreachTablet with { Modifiers = [.. BreachTablet.Modifiers] }, -1, usesRemaining: 1);
+
+        var tablets = TabletTypesPerRun(Map(0), Hideout(5), Map(10));
+
+        Assert.Equal([["Breach Tablet"], null], tablets);
+    }
+
+    [Fact]
+    public void IgnoresATabletLootedInsideAMap()
+    {
+        CheckTablet(BreachTablet, -1);
+        Feed(Map(0));
+        CheckTablet(IrradiatedTablet, 2);
+
+        var tablets = TabletTypesPerRun(Hideout(5), Map(10));
+
+        Assert.Equal([["Breach Tablet"], ["Breach Tablet"]], tablets);
+    }
+
+    [Fact]
+    public void ForgetsTabletsCheckedMoreThan30MinutesBeforeAMap()
+    {
+        CheckTablet(BreachTablet, -31);
+
+        var run = Assert.Single(Feed(Map(0)));
+
+        Assert.Null(run.Tablets);
+    }
+
+    [Fact]
+    public void DoesNotAttachTabletsToOlderRunsReplayedFromTheLog()
+    {
+        CheckTablet(BreachTablet, 60);
+
+        var run = Assert.Single(Feed(Map(0)));
+
+        Assert.Null(run.Tablets);
+    }
+
+    [Fact]
+    public void UsesUpNoTabletOnRunsReplayedFromTheLog()
+    {
+        CheckTablet(BreachTablet, -1, usesRemaining: 2);
+        Feed(Map(0), Hideout(5));
+
+        var replayed = Feed(Map(0), Hideout(5));
+        var tablets = TabletTypesPerRun(Map(10), Hideout(15), Map(20));
+
+        Assert.Null(Assert.Single(replayed).Tablets);
+        Assert.Equal([null, ["Breach Tablet"], null], tablets);
     }
 
     private static readonly LootItem Exalts = new("Exalted Orb", 3, 0.01, new LootCurrency("ex", 100), At(5));

@@ -7,7 +7,9 @@ namespace Sidekick.Modules.Exellion.Dashboard.Runs;
 /// </summary>
 public sealed record DashboardRun(MapRun Run, Waystone? Waystone, IReadOnlyList<LootItem> Loot)
 {
-    public bool HasDetails => Waystone != null || Loot.Count > 0;
+    public IReadOnlyList<Tablet> Tablets => Run.Tablets ?? [];
+
+    public bool HasDetails => Waystone != null || Tablets.Count > 0 || Loot.Count > 0;
 
     public static DashboardRun From(MapRun run) => new(run, run.Waystone, run.Loot ?? []);
 }

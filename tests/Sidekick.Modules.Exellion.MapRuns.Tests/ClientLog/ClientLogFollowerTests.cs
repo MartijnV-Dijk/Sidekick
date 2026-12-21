@@ -5,6 +5,7 @@ using Sidekick.Common.Settings;
 using Sidekick.Game;
 using Sidekick.Modules.Exellion.MapRuns.ClientLog;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
+using Sidekick.Modules.Exellion.MapRuns.Tablets;
 using Sidekick.Modules.Exellion.Testing;
 using Xunit;
 
@@ -90,6 +91,18 @@ public sealed class ClientLogFollowerTests : IDisposable
 
         Assert.StartsWith("""{"id":"3151129461-""", File.ReadAllLines(historyPath)[0]);
         Assert.Contains(""","waystone":{"name":"Waystone (Tier 16)",""", File.ReadAllLines(historyPath)[0]);
+    }
+
+    [Fact]
+    public async Task AttachesATabletCheckedNowToTheNextMapTheGameLogs()
+    {
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+        follower.RememberCheckedTablet(new CheckedTablet(new Tablet { Type = "Breach Tablet", Rarity = "Normal", Modifiers = [] }, 10));
+        File.AppendAllText(logPath, SecondMap);
+
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+
+        Assert.StartsWith("""{"runId":"3151129461-""", File.ReadAllLines(folder.File("map-run-tablets.ndjson"))[0]);
     }
 
     [Fact]

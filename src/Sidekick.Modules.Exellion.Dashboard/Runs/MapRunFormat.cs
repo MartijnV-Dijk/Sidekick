@@ -34,6 +34,17 @@ public static class MapRunFormat
     public static string Bonus(double value) => $"+{Number(value)}%";
 
     /// <summary>
+    /// The text colour the game gives an item of this rarity.
+    /// </summary>
+    public static string RarityColour(string rarity) => rarity switch
+    {
+        "Unique" => "text-orange-400",
+        "Rare" => "text-yellow-300",
+        "Magic" => "text-blue-300",
+        _ => "text-stone-300",
+    };
+
+    /// <summary>
     /// The bonuses a waystone has, in a few words for the history table, like "+52% rarity, +9% pack size".
     /// </summary>
     public static string BonusSummary(Waystone waystone)

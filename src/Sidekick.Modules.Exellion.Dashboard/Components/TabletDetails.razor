@@ -1,0 +1,43 @@
+<div class="min-w-0 flex-1">
+    <h3 class="mb-1 text-sm text-stone-500">@Resources.Tablets</h3>
+    <ul class="flex flex-col gap-2">
+        @foreach (var tablet in Tablets)
+        {
+            <li class="tablet">
+                <span class="flex gap-1">
+                    @if (tablet.Name != null)
+                    {
+                        <span class="@MapRunFormat.RarityColour(tablet.Rarity)">@tablet.Name</span>
+                        <span class="text-stone-400">@tablet.Type</span>
+                    }
+                    else
+                    {
+                        <span class="@MapRunFormat.RarityColour(tablet.Rarity)">@tablet.Type</span>
+                    }
+                </span>
+                @if (tablet.Modifiers.Count > 0)
+                {
+                    <ul>
+                        @foreach (var modifier in tablet.Modifiers)
+                        {
+                            <li class="text-blue-200">@MapRunFormat.ModifierText(modifier)</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-stone-500">@Resources.No_Modifiers</p>
+                }
+            </li>
+        }
+    </ul>
+</div>
+
+@inject IStringLocalizer<DashboardResources> Resources
+
+@code {
+
+    [Parameter]
+    public required IReadOnlyList<Tablet> Tablets { get; set; }
+
+}
