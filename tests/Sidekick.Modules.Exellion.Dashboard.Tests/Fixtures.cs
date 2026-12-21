@@ -7,7 +7,7 @@ internal static class Fixtures
 {
     public const long Minute = 60_000;
 
-    public static LootCurrency Exalted { get; } = new("ex", 100);
+    public static LootCurrency Chaos { get; } = new("c", 25);
 
     public static Waystone RareTier14 { get; } = new()
     {
@@ -67,7 +67,7 @@ internal static class Fixtures
         Run(MapRun(), waystone, loot);
 
     public static LootItem Loot(string name = "Exalted Orb", int stackSize = 1, double? divineValue = 0.01, long addedAt = 1, LootCurrency? currency = null) =>
-        new(name, stackSize, divineValue, currency ?? Exalted, addedAt);
+        new(name, stackSize, divineValue, currency ?? Chaos, addedAt);
 
     public static LootItem Divine(long addedAt = 1) => Loot("Divine Orb", divineValue: 1, addedAt: addedAt);
 }

@@ -45,7 +45,7 @@ public class LootLoggerTests
 
         var expectedLoot = new LootItem("Exalted Orb", 12, 0.01, Exalted, clock.GetUtcNow().ToUnixTimeMilliseconds());
         follower.Verify(x => x.AddLootAsync(expectedLoot));
-        Assert.Equal(new LootToastMessage("Exalted Orb x12 added to Swamp Tower: 12 ex", IsWarning: false), message);
+        Assert.Equal(new LootToastMessage("Exalted Orb x12 added to Swamp Tower: 12\u00a0ex · 0.12\u00a0div", IsWarning: false), message);
     }
 
     [Fact]

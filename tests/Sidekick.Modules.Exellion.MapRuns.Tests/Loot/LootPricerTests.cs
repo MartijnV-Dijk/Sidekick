@@ -24,7 +24,7 @@ public class LootPricerTests
     {
         var definitions = new ItemDefinitionProvider(null!, null!, null!, null!, null!, null!);
         definitions.InvariantDictionary["divine"] = divineOrb;
-        exchange.Setup(x => x.GetInfo(divineOrb)).ReturnsAsync([Currency(("exalted", 400), ("divine", 1))]);
+        exchange.Setup(x => x.GetInfo(divineOrb)).ReturnsAsync([Currency(("exalted", 400), ("chaos", 25), ("divine", 1))]);
         exchange.Setup(x => x.GetInfo(It.IsAny<Item>())).ReturnsAsync([]);
         stash.Setup(x => x.GetInfo(It.IsAny<Item>())).ReturnsAsync([]);
         pricer = new LootPricer(exchange.Object, stash.Object, definitions);
@@ -66,13 +66,13 @@ public class LootPricerTests
     }
 
     [Fact]
-    public async Task PricesCurrencyByWhatItTradesForInDivines()
+    public async Task PricesCurrencyInDivinesWithTheChaosRateBeside()
     {
         exchange.Setup(x => x.GetInfo(It.IsAny<Item>())).ReturnsAsync([Currency(("exalted", 1), ("divine", 0.0025m))]);
 
         var price = await pricer.PriceAsync(Currency());
 
-        Assert.Equal(new LootPrice(0.0025, new LootCurrency("ex", 400)), price);
+        Assert.Equal(new LootPrice(0.0025, new LootCurrency("c", 25)), price);
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public class LootPricerTests
     {
         var price = await pricer.PriceAsync(Unique());
 
-        Assert.Equal(new LootPrice(null, new LootCurrency("ex", 400)), price);
+        Assert.Equal(new LootPrice(null, new LootCurrency("c", 25)), price);
     }
 
     [Fact]
