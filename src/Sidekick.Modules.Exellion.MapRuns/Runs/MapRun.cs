@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Runs;
@@ -37,8 +36,8 @@ public sealed record MapRun
     public required bool Finished { get; init; }
 
     /// <summary>
-    /// Kept as Exellion wrote it until loot logging is ported.
+    /// Exellion's recorder adds loot to a run after it started, so loot is the last property of a line.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public JsonElement? Loot { get; init; }
+    public IReadOnlyList<LootItem>? Loot { get; init; }
 }

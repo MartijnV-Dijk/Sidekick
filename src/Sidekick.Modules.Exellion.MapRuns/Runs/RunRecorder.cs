@@ -54,6 +54,19 @@ public sealed partial class RunRecorder
         }
     }
 
+    /// <summary>
+    /// Adds the loot to the map you are in, or to the last one after you left it. Unlike the waystone, it changes the
+    /// run that reading the log also changes, so the caller makes sure no log is being read at the same time.
+    /// </summary>
+    /// <returns>The run in its new state, or null before the first map.</returns>
+    public MapRun? AddLoot(LootItem loot)
+    {
+        if (currentRun == null) return null;
+
+        currentRun = currentRun with { Loot = [.. currentRun.Loot ?? [], loot] };
+        return currentRun;
+    }
+
     /// <returns>Every run the event changed, in its new state.</returns>
     public IReadOnlyList<MapRun> Handle(ClientLogEvent logEvent)
     {

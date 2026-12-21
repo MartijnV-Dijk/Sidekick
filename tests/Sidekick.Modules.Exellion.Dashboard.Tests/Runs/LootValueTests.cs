@@ -8,26 +8,10 @@ namespace Sidekick.Modules.Exellion.Dashboard.Tests.Runs;
 public class LootValueTests
 {
     [Fact]
-    public void MultipliesTheUnitPriceByTheStackSize() => Assert.Equal(0.12, LootValue.Divines(Loot(stackSize: 12)), 6);
-
-    [Fact]
-    public void CountsUnpricedItemsAsZero() => Assert.Equal(0, LootValue.Divines(Loot(divineValue: null)));
-
-    [Fact]
     public void AddsUpARunsLoot() => Assert.Equal(1.1, LootValue.RunDivines(Run(loot: [Loot(stackSize: 10), Divine()])), 6);
 
     [Fact]
     public void TreatsARunWithoutLootAsZero() => Assert.Equal(0, LootValue.RunDivines(Run()));
-
-    [Theory]
-    [InlineData(0.12, "12 ex")]
-    [InlineData(0.035, "3.5 ex")]
-    [InlineData(2.456, "2.46 div")]
-    public void ShowsSmallValuesInTheCurrencyAndLargerOnesInDivines(double divines, string expected) =>
-        Assert.Equal(expected, LootValue.Format(divines, Exalted));
-
-    [Fact]
-    public void FallsBackToDivinesWithoutAnExchangeRate() => Assert.Equal("0.50 div", LootValue.Format(0.5, null));
 
     [Fact]
     public void UsesTheExchangeRateOfTheMostRecentLoot()

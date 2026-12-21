@@ -284,4 +284,61 @@ public class RunRecorderTests
 
         Assert.Equal([15, null], runs.Select(run => run.Waystone?.Tier));
     }
+
+    private static readonly LootItem Exalts = new("Exalted Orb", 3, 0.01, new LootCurrency("ex", 100), At(5));
+
+    [Fact]
+    public void AddsLootToTheRunYouAreIn()
+    {
+        Feed(Zone(0, "MapSwampTower", 2220311282));
+
+        var run = recorder.AddLoot(Exalts);
+
+        Assert.Equal([Exalts], run?.Loot);
+    }
+
+    [Fact]
+    public void AddsLootToTheLastRunAfterYouReturnToTheHideout()
+    {
+        Feed(Zone(0, "MapSwampTower", 2220311282), Hideout(5));
+
+        Assert.Equal("MapSwampTower", recorder.AddLoot(Exalts)?.AreaId);
+    }
+
+    [Fact]
+    public void KeepsAddingLootToTheSameRun()
+    {
+        Feed(Zone(0, "MapSwampTower", 2220311282));
+        recorder.AddLoot(Exalts);
+
+        var run = recorder.AddLoot(Exalts with { Name = "Divine Orb" });
+
+        Assert.Equal(["Exalted Orb", "Divine Orb"], run?.Loot?.Select(item => item.Name));
+    }
+
+    [Fact]
+    public void HasNowhereToPutLootBeforeAnyMap() => Assert.Null(recorder.AddLoot(Exalts));
+
+    [Fact]
+    public void KeepsTheLootOnTheRunWhileItContinues()
+    {
+        Feed(Zone(0, "MapSwampTower", 2220311282));
+        recorder.AddLoot(Exalts);
+
+        var run = Assert.Single(Feed(Hideout(6)));
+
+        Assert.Equal([Exalts], run.Loot);
+    }
+
+    [Fact]
+    public void KeepsTheLootOnTheRunWhenTheNextMapFinishesIt()
+    {
+        Feed(Zone(0, "MapSwampTower", 2220311282));
+        recorder.AddLoot(Exalts);
+
+        var runs = Feed(Hideout(6), Zone(7, "MapAugury", 118237127));
+
+        Assert.Equal([Exalts], runs.Single(run => run.AreaId == "MapSwampTower").Loot);
+        Assert.Null(runs.Single(run => run.AreaId == "MapAugury").Loot);
+    }
 }

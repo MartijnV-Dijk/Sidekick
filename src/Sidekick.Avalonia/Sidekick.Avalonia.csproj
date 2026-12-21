@@ -38,6 +38,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Sidekick.Web\Sidekick.Web.csproj"/>
+        <ProjectReference Include="..\Sidekick.Modules.Exellion.Overlay\Sidekick.Modules.Exellion.Overlay.csproj"/>
     </ItemGroup>
 
     <ItemGroup>

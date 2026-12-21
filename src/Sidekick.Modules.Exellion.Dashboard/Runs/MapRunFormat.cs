@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.RegularExpressions;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
 
 namespace Sidekick.Modules.Exellion.Dashboard.Runs;
@@ -7,7 +6,7 @@ namespace Sidekick.Modules.Exellion.Dashboard.Runs;
 /// <summary>
 /// Turns stored run values into the text Exellion's dashboard shows.
 /// </summary>
-public static partial class MapRunFormat
+public static class MapRunFormat
 {
     public static string Duration(double milliseconds)
     {
@@ -22,17 +21,6 @@ public static partial class MapRunFormat
     {
         var startedAt = TimeZoneInfo.ConvertTime(DateTimeOffset.FromUnixTimeMilliseconds(unixMilliseconds), timeZone);
         return startedAt.ToString("d MMM HH:mm", CultureInfo.InvariantCulture);
-    }
-
-    /// <summary>
-    /// Area ids like <c>MapRustbowl_NoBoss</c> or <c>MapSpring_</c> become "Rustbowl No Boss" and "Spring".
-    /// </summary>
-    public static string MapName(string areaId)
-    {
-        var name = MapPrefix().Replace(areaId, "");
-        name = TrailingUnderscores().Replace(name, "");
-        name = name.Replace('_', ' ');
-        return WordBoundary().Replace(name, "$1 $2");
     }
 
     public static string ModifierText(WaystoneModifier modifier)
@@ -63,13 +51,4 @@ public static partial class MapRunFormat
     }
 
     public static string Number(double value) => value.ToString(CultureInfo.InvariantCulture);
-
-    [GeneratedRegex("^Map")]
-    private static partial Regex MapPrefix();
-
-    [GeneratedRegex("_+$")]
-    private static partial Regex TrailingUnderscores();
-
-    [GeneratedRegex("([a-z])([A-Z])")]
-    private static partial Regex WordBoundary();
 }

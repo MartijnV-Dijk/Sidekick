@@ -61,6 +61,7 @@ public partial class App : Application
                         services.TryAddSingleton<AvaloniaDialogsHandler>();
                         services.TryAddSingleton<AvaloniaBrowserDialogHandler>();
                         services.TryAddSingleton<AvaloniaTransparentDialogProvider>();
+                        Sidekick.Modules.Exellion.Overlay.StartupExtensions.AddSidekickExellionOverlay(services);
                     });
                     tcs.TrySetResult();
 
