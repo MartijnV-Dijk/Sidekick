@@ -219,6 +219,15 @@
   <data name="Revives" xml:space="preserve">
     <value>Revives</value>
   </data>
+  <data name="Tablets" xml:space="preserve">
+    <value>Tablets</value>
+  </data>
+  <data name="Tablet_Count_One" xml:space="preserve">
+    <value>{0} tablet</value>
+  </data>
+  <data name="Tablet_Count_Other" xml:space="preserve">
+    <value>{0} tablets</value>
+  </data>
   <data name="Client_Log" xml:space="preserve">
     <value>Client.txt</value>
   </data>

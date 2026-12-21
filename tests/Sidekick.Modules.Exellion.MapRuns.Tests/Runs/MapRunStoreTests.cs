@@ -45,6 +45,26 @@ public sealed class MapRunStoreTests : IDisposable
 
     private string[] Lines() => File.ReadAllLines(filePath);
 
+    private const string TabletsLine = """{"runId":"4292206200-1797725768000","tablets":[{"name":"Mythic Anthem","type":"Breach Tablet","rarity":"Rare","modifiers":[{"matcher":"Map contains # additional Rare Chests","roll":3},{"matcher":"Map contains an additional Shrine"}]},{"type":"Irradiated Tablet","rarity":"Magic","modifiers":[]}]}""";
+
+    private static readonly IReadOnlyList<Tablet> Tablets =
+    [
+        new Tablet
+        {
+            Name = "Mythic Anthem",
+            Type = "Breach Tablet",
+            Rarity = "Rare",
+            Modifiers = [new WaystoneModifier("Map contains # additional Rare Chests", 3), new WaystoneModifier("Map contains an additional Shrine", null)],
+        },
+        new Tablet { Type = "Irradiated Tablet", Rarity = "Magic", Modifiers = [] },
+    ];
+
+    private string[] TabletLines()
+    {
+        var tabletsPath = folder.File("map-run-tablets.ndjson");
+        return File.Exists(tabletsPath) ? File.ReadAllLines(tabletsPath) : [];
+    }
+
     [Fact]
     public void WritesARunExactlyAsExellionDoes()
     {
@@ -256,5 +276,72 @@ public sealed class MapRunStoreTests : IDisposable
         store.Record([Channel()]);
 
         Assert.Empty(recordings);
+    }
+
+    [Fact]
+    public void SavesTabletsInTheirOwnFileAndLeavesTheRunAsExellionWritesIt()
+    {
+        store.Record([Channel() with { Tablets = Tablets }]);
+
+        Assert.Equal([ExellionLine], Lines());
+        Assert.Equal([TabletsLine], TabletLines());
+    }
+
+    [Fact]
+    public void SavesTabletsOnlyWhenTheyChange()
+    {
+        store.Record([Channel(finished: false) with { Tablets = Tablets }]);
+
+        store.Record([Channel() with { Tablets = Tablets }]);
+
+        Assert.Single(TabletLines());
+    }
+
+    [Fact]
+    public void KeepsTheTabletsWhenTheLogRebuildsARun()
+    {
+        store.Record([Channel(finished: false) with { Tablets = Tablets }]);
+        var recordings = new List<IReadOnlyList<MapRun>>();
+        store.RunsRecorded += recordings.Add;
+
+        store.Record([Channel()]);
+
+        Assert.Single(TabletLines());
+        Assert.Equal(Tablets, Assert.Single(Assert.Single(recordings)).Tablets);
+    }
+
+    [Fact]
+    public void KeepsTheTabletsWhenExellionRewritesTheRun()
+    {
+        store.Record([Channel(finished: false) with { Tablets = Tablets }]);
+        File.AppendAllText(filePath, ExellionLine + "\n");
+
+        var run = Assert.Single(store.ReadAll());
+
+        Assert.True(run.Finished);
+        Assert.Equal(Tablets, run.Tablets);
+    }
+
+    [Fact]
+    public void ReadsTabletsSavedBeforeARestart()
+    {
+        store.Record([Channel() with { Tablets = Tablets }]);
+
+        var restarted = new MapRunStore(filePath, NullLogger<MapRunStore>.Instance);
+
+        Assert.Equal(["Breach Tablet", "Irradiated Tablet"], Assert.Single(restarted.ReadAll()).Tablets!.Select(tablet => tablet.Type));
+    }
+
+    [Fact]
+    public void TellsARunWhoseTabletsChanged()
+    {
+        File.WriteAllText(filePath, ExellionLine + "\n");
+        var recordings = new List<IReadOnlyList<MapRun>>();
+        store.RunsRecorded += recordings.Add;
+
+        store.Record([Channel() with { Tablets = Tablets }]);
+
+        Assert.Equal(Tablets, Assert.Single(Assert.Single(recordings)).Tablets);
+        Assert.Equal([ExellionLine], Lines());
     }
 }

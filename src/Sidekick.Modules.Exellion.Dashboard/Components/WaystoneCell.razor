@@ -7,7 +7,7 @@ else
     <span>
         <span class="flex gap-1">
             <span>@Resources.Waystone_Tier(Waystone.Tier)</span>
-            <span class="@RarityClass">@Waystone.Rarity</span>
+            <span class="@MapRunFormat.RarityColour(Waystone.Rarity)">@Waystone.Rarity</span>
             @if (Waystone.IsCorrupted)
             {
                 <span class="text-red-400">@Resources.Corrupted</span>
@@ -23,13 +23,6 @@ else
 
     [Parameter]
     public Waystone? Waystone { get; set; }
-
-    private string RarityClass => Waystone?.Rarity switch
-    {
-        "Rare" => "text-yellow-300",
-        "Magic" => "text-blue-300",
-        _ => "text-stone-300",
-    };
 
     private string Details => string.Join(
         ", ",

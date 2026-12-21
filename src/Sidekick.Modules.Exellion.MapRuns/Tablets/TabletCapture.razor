@@ -1,0 +1,18 @@
+@using Sidekick.Game.Parser.Items
+
+@* Sits in Sidekick's item overlay next to WaystoneCapture: a tablet the player price checks is remembered for the
+   next map runs, from the item the price check already copied. It shows nothing. *@
+
+@inject IClientLogFollower ClientLogFollower
+
+@code {
+
+    [CascadingParameter]
+    public Item? Item { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (Item != null && TabletReader.FromItem(Item) is { } checkedTablet) ClientLogFollower.RememberCheckedTablet(checkedTablet);
+    }
+
+}

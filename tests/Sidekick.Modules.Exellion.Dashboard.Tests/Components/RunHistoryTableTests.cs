@@ -103,4 +103,25 @@ public class RunHistoryTableTests
         Assert.Equal("25 c · 1.00 div", table.Query("li > span:last-child").ReadableText());
         Assert.Contains("Divine Orb", table.Query("li").TextContent);
     }
+
+    [Fact]
+    public void CountsTheTabletsUnderTheWaystone()
+    {
+        using var context = new ComponentTestContext();
+
+        var table = Render(context, Run(MapRun() with { Tablets = [BreachTablet, IrradiatedTablet] }, RareTier14));
+
+        Assert.Equal("2 tablets", table.Query(".tablet-count").ReadableText());
+    }
+
+    [Fact]
+    public void ShowsTheTabletsInTheDetailsOfARunWithoutAWaystone()
+    {
+        using var context = new ComponentTestContext();
+        var table = Render(context, Run(MapRun() with { Tablets = [BreachTablet] }));
+
+        table.Query("button").Click();
+
+        Assert.Contains("3 additional Rare Chests", table.Markup);
+    }
 }
