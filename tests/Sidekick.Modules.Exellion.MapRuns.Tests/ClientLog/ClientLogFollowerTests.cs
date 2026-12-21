@@ -81,6 +81,20 @@ public sealed class ClientLogFollowerTests : IDisposable
     }
 
     [Fact]
+    public async Task SaysWhenTheGameLoadsAnArea()
+    {
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+        var areasEntered = 0;
+        follower.AreaEntered += () => areasEntered++;
+
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+        File.AppendAllText(logPath, SecondMap);
+        await follower.ReadNewLinesAsync(CancellationToken.None);
+
+        Assert.Equal(1, areasEntered);
+    }
+
+    [Fact]
     public async Task AttachesAWaystoneCheckedNowToTheNextMapTheGameLogs()
     {
         await follower.ReadNewLinesAsync(CancellationToken.None);

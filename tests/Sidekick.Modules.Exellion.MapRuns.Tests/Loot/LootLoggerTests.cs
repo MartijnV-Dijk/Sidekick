@@ -7,6 +7,7 @@ using Sidekick.Modules.Exellion.MapRuns.Localization;
 using Sidekick.Modules.Exellion.MapRuns.Loot;
 using Sidekick.Modules.Exellion.MapRuns.Runs;
 using Sidekick.Modules.Exellion.MapRuns.Tests.Waystones;
+using Sidekick.Modules.Exellion.Testing;
 using Xunit;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Tests.Loot;

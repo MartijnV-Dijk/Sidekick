@@ -1,9 +1,8 @@
-using Sidekick.Common.Exceptions;
 using Sidekick.Common.Platform;
 using Sidekick.Common.Settings;
 using Sidekick.Common.Settings.Input;
 using Sidekick.Game.Parser;
-using Sidekick.Game.Parser.Items;
+using Sidekick.Modules.Exellion.MapRuns.Items;
 
 namespace Sidekick.Modules.Exellion.MapRuns.Loot;
 
@@ -31,20 +30,6 @@ public sealed class LogLootKeybindHandler(
     public override async Task Execute(string keybind)
     {
         var text = await clipboardProvider.Copy();
-        lootToast.Show(await lootLogger.LogAsync(TryParse(text)));
-    }
-
-    private Item? TryParse(string? text)
-    {
-        if (string.IsNullOrEmpty(text)) return null;
-
-        try
-        {
-            return itemParser.ParseItem(text);
-        }
-        catch (UnparsableException)
-        {
-            return null;
-        }
+        lootToast.Show(await lootLogger.LogAsync(itemParser.TryParseCopied(text)));
     }
 }

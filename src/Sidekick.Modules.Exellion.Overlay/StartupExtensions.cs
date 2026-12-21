@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Sidekick.Common;
 using Sidekick.Modules.Exellion.Overlay.Loot;
+using Sidekick.Modules.Exellion.Overlay.PriceTags;
 
 namespace Sidekick.Modules.Exellion.Overlay;
 
@@ -12,6 +13,7 @@ public static class StartupExtensions
     public static IServiceCollection AddSidekickExellionOverlay(this IServiceCollection services)
     {
         services.AddSidekickInitializableService<LootToastPresenter>();
+        services.AddSidekickInitializableService<PriceTagPresenter>();
         return services;
     }
 }

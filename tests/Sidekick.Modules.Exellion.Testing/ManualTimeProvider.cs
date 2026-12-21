@@ -1,9 +1,9 @@
-namespace Sidekick.Modules.Exellion.MapRuns.Tests;
+namespace Sidekick.Modules.Exellion.Testing;
 
 /// <summary>
 /// A clock that only moves when a test moves it, firing the timers that come due on the way.
 /// </summary>
-internal sealed class ManualTimeProvider : TimeProvider
+public sealed class ManualTimeProvider : TimeProvider
 {
     private readonly List<ManualTimer> timers = [];
     private DateTimeOffset now = new(2026, 12, 21, 12, 0, 0, TimeSpan.Zero);
