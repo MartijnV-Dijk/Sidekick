@@ -25,6 +25,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="Runeshapes\runeshape-combinations.png" LogicalName="runeshape-combinations.png"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\..\src\Sidekick.Modules.Exellion.PriceTags\Sidekick.Modules.Exellion.PriceTags.csproj"/>
         <ProjectReference Include="..\Sidekick.Modules.Exellion.Testing\Sidekick.Modules.Exellion.Testing.csproj"/>
     </ItemGroup>

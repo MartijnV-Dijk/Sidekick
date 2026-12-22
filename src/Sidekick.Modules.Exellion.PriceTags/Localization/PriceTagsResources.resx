@@ -126,7 +126,19 @@
   <data name="Key_Pin_Price_Tag_Help" xml:space="preserve">
     <value>Hover an item and press this to pin its poe.ninja price on it. The most valuable item gets a gold tag with a crown. Tags clear on Escape, when you change area, or after five quiet minutes. A mouse side button works too.</value>
   </data>
+  <data name="Expedition_Rewards" xml:space="preserve">
+    <value>Expedition rewards</value>
+  </data>
+  <data name="Key_Price_Runeshapes" xml:space="preserve">
+    <value>Price Runeshape Combinations</value>
+  </data>
+  <data name="Key_Price_Runeshapes_Help" xml:space="preserve">
+    <value>Press this with the Runeshape Combinations window open to pin a price beside every reward. The game copies nothing in that window, so each press takes one picture of the part of the game where it opens and reads the names on this PC. The picture is never saved or sent. A reward that can't be read with confidence shows "?". Works with the game in English.</value>
+  </data>
   <data name="No_Price" xml:space="preserve">
     <value>no price</value>
+  </data>
+  <data name="Not_Recognized" xml:space="preserve">
+    <value>?</value>
   </data>
 </root>

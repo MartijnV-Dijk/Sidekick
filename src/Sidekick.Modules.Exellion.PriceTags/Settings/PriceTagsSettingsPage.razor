@@ -11,6 +11,13 @@
                 <SettingKeybindEditor SettingKey="@PriceTagSettingKeys.KeyPinPriceTag" Label="@Resources.Key_Pin_Price_Tag"/>
                 <TextCaption>@Resources.Key_Pin_Price_Tag_Help</TextCaption>
             </FormFieldset>
+            @if (OperatingSystem.IsWindows())
+            {
+                <FormFieldset Legend="@Resources.Expedition_Rewards">
+                    <SettingKeybindEditor SettingKey="@PriceTagSettingKeys.KeyPriceRuneshapes" Label="@Resources.Key_Price_Runeshapes"/>
+                    <TextCaption>@Resources.Key_Price_Runeshapes_Help</TextCaption>
+                </FormFieldset>
+            }
         </AppContainer>
     </ChildContent>
 </LayoutMenu>
