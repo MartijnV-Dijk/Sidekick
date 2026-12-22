@@ -24,7 +24,7 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 - `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
 - `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard, price tags).
 - `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: references to the upgrade check and map runs modules.
-- `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay, `<WaystoneCapture/>`, which remembers a price checked waystone for the next map run, and `<TabletCapture/>`, which does the same for tablets.
+- `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay, `<WaystoneCapture/>`, which remembers a price checked waystone for the next map run, `<TabletCapture/>`, which does the same for tablets, and `<MarkedModifiers/>` in the area tab, which lets the player mark waystone and tablet modifiers deadly, warning or good.
 - `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check, map runs and price tags settings. Plain English text, since Sidekick's shared strings would need upstream translations.
 - `src/Sidekick.Avalonia/App.axaml.cs`: the "Map run dashboard" tray item, which opens `/dashboard` in the default browser (plain English text, like the settings links), and the `AddSidekickExellionOverlay` call.
 - `src/Sidekick.Avalonia/Sidekick.Avalonia.csproj`: a reference to the overlay project.

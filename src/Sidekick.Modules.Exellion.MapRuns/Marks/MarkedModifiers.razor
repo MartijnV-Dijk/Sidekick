@@ -1,0 +1,102 @@
+@using Blazicons
+@using Sidekick.Common.Settings
+@using Sidekick.Common.Ui.Icons
+@using Sidekick.Game.ItemClasses
+@using Sidekick.Game.Parser.Items
+@using Sidekick.Game.Parser.Stats
+@using Sidekick.Modules.Exellion.MapRuns.Items
+
+@* Sits in the area tab of Sidekick's item overlay. Each waystone or tablet modifier is a button that cycles through
+   the player's marks, so the deadly ones stand out on every later price check. *@
+
+@if (Modifiers.Count == 0) { return; }
+
+<div class="mt-3 flex flex-col gap-1">
+    <TextCaption>@Resources.Marks_Help</TextCaption>
+    @foreach (var modifier in Modifiers)
+    {
+        var mark = MarkOf(modifier.Matcher);
+        <button class="flex items-center gap-2 rounded px-2 py-1 text-left @Background(mark)"
+                data-mark="@(mark?.ToString() ?? "None")"
+                @onclick="() => CycleMarkAsync(modifier.Matcher)">
+            <span class="flex w-4 shrink-0 justify-center">
+                @if (MarkIcon(mark) is { } icon)
+                {
+                    <Icon Svg="@icon" Size="UiIconSize.Small"/>
+                }
+            </span>
+            <TextBase>@modifier.Text</TextBase>
+        </button>
+    }
+</div>
+
+@inject ISettingsService SettingsService
+@inject IStringLocalizer<MapRunsResources> Resources
+
+@code {
+
+    [CascadingParameter]
+    public Item? Item { get; set; }
+
+    private List<(string Matcher, string Text)> Modifiers { get; set; } = [];
+
+    private Dictionary<string, ModifierMark> marks = [];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Modifiers = Item != null && IsMarkable(Item)
+            ? Item.Stats.Where(stat => stat.Category != StatCategory.Pseudo).Select(stat => (ItemReading.Modifier(stat).Matcher, stat.Text)).ToList()
+            : [];
+        if (Modifiers.Count == 0) return;
+
+        marks = await SettingsService.GetObjectAsync<Dictionary<string, ModifierMark>>(MapRunSettingKeys.ModifierMarks) ?? [];
+    }
+
+    /// <summary>
+    /// Exellion leaves unique waystones out of its map check, they have no modifiers to roll.
+    /// </summary>
+    private static bool IsMarkable(Item item) => item.ItemClass?.Type switch
+    {
+        ItemClass.Map => item.Properties.Rarity != Rarity.Unique,
+        ItemClass.Tablet => true,
+        _ => false,
+    };
+
+    /// <summary>
+    /// Exellion's order, without its "seen" step, which only matters with its new modifier icons turned on.
+    /// </summary>
+    private async Task CycleMarkAsync(string matcher)
+    {
+        var nextMark = MarkOf(matcher) switch
+        {
+            null => ModifierMark.Deadly,
+            ModifierMark.Deadly => ModifierMark.Warning,
+            ModifierMark.Warning => ModifierMark.Good,
+            _ => (ModifierMark?)null,
+        };
+
+        if (nextMark is { } mark) marks[matcher] = mark;
+        else marks.Remove(matcher);
+
+        await SettingsService.SetAsync(MapRunSettingKeys.ModifierMarks, marks);
+    }
+
+    private ModifierMark? MarkOf(string matcher) => marks.TryGetValue(matcher, out var mark) ? mark : null;
+
+    private static string Background(ModifierMark? mark) => mark switch
+    {
+        ModifierMark.Deadly => "bg-red-700",
+        ModifierMark.Warning => "bg-orange-600",
+        ModifierMark.Good => "bg-green-700",
+        _ => "hover:bg-stone-700",
+    };
+
+    private static SvgIcon? MarkIcon(ModifierMark? mark) => mark switch
+    {
+        ModifierMark.Deadly => Lucide.Skull,
+        ModifierMark.Warning => Lucide.TriangleExclamationPoint,
+        ModifierMark.Good => Lucide.Check,
+        _ => null,
+    };
+
+}
