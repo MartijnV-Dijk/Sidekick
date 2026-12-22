@@ -34,7 +34,7 @@ public sealed class LootPricer(
     private async Task<double?> StashDivineValueAsync(Item item)
     {
         var stash = (await stashProvider.GetInfo(item)).FirstOrDefault();
-        return stash == null ? null : (double)stash.DivineValue;
+        return stash == null || stash.DivineValue <= 0 ? null : (double)stash.DivineValue;
     }
 
     private async Task<LootCurrency?> ChaosCurrencyAsync()

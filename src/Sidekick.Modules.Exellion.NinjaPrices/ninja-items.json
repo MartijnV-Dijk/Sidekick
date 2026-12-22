@@ -1,0 +1,203 @@
+{
+  "exchange": [
+    {
+      "detailsId": "transmutation-shard",
+      "type": "Currency",
+      "url": "currency",
+      "name": "Transmutation Shard",
+      "tradeId": "transmutation-shard"
+    },
+    {
+      "detailsId": "auric-gold",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Auric Gold",
+      "tradeId": "auric-gold"
+    },
+    {
+      "detailsId": "bloodvial-of-eldra",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Bloodvial of Eldra",
+      "tradeId": "bloodvial-of-eldra"
+    },
+    {
+      "detailsId": "bloodvial-of-komaki",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Bloodvial of Komaki",
+      "tradeId": "bloodvial-of-komaki"
+    },
+    {
+      "detailsId": "bloodvial-of-rithva",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Bloodvial of Rithva",
+      "tradeId": "bloodvial-of-rithva"
+    },
+    {
+      "detailsId": "bloodvial-of-sevira",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Bloodvial of Sevira",
+      "tradeId": "bloodvial-of-sevira"
+    },
+    {
+      "detailsId": "crimson-iron",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Crimson Iron",
+      "tradeId": "crimson-iron"
+    },
+    {
+      "detailsId": "eternal-gold",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Eternal Gold",
+      "tradeId": "eternal-gold"
+    },
+    {
+      "detailsId": "incurable-hide",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Incurable Hide",
+      "tradeId": "incurable-hide"
+    },
+    {
+      "detailsId": "raw-bloodstone",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Raw Bloodstone",
+      "tradeId": "raw-bloodstone"
+    },
+    {
+      "detailsId": "sanguar-oil",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Sanguar Oil",
+      "tradeId": "crimson-silver"
+    },
+    {
+      "detailsId": "sanguar-resin",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Sanguar Resin",
+      "tradeId": "crimson-copper"
+    },
+    {
+      "detailsId": "sanguar-thread",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Sanguar Thread",
+      "tradeId": "crimson-leather"
+    },
+    {
+      "detailsId": "sanguine-iron",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Sanguine Iron",
+      "tradeId": "sanguine-iron"
+    },
+    {
+      "detailsId": "scarlet-hide",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Scarlet Hide",
+      "tradeId": "scarlet-hide"
+    },
+    {
+      "detailsId": "sovereign-iron",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Sovereign Iron",
+      "tradeId": "sovereign-iron"
+    },
+    {
+      "detailsId": "undying-hide",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Undying Hide",
+      "tradeId": "undying-hide"
+    },
+    {
+      "detailsId": "vermilion-gold",
+      "type": "Forgemarks",
+      "url": "forgemarks-and-bloodmarks",
+      "name": "Vermilion Gold",
+      "tradeId": "vermilion-gold"
+    }
+  ],
+  "stash": [
+    {
+      "detailsId": "overseer-tablet-overseer-tablet-normal",
+      "type": "PrecursorTablets",
+      "url": "precursor-tablets",
+      "name": "Overseer Tablet",
+      "baseType": "Overseer Tablet",
+      "variant": "Normal"
+    },
+    {
+      "detailsId": "hyrris-ire-runemastered-adorned-coat",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Hyrri's Ire",
+      "baseType": "Runemastered Adorned Coat"
+    },
+    {
+      "detailsId": "killjoy-runemastered-buckled-wraps",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Killjoy",
+      "baseType": "Runemastered Buckled Wraps"
+    },
+    {
+      "detailsId": "silks-of-veneration-runemastered-arcane-raiment",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Silks of Veneration",
+      "baseType": "Runemastered Arcane Raiment"
+    },
+    {
+      "detailsId": "thunderstep-runemastered-studded-boots",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Thunderstep",
+      "baseType": "Runemastered Studded Boots"
+    },
+    {
+      "detailsId": "thunderstep-studded-boots",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Thunderstep",
+      "baseType": "Studded Boots"
+    },
+    {
+      "detailsId": "vis-mortis-runemastered-scholars-raiment",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Vis Mortis",
+      "baseType": "Runemastered Scholar's Raiment"
+    },
+    {
+      "detailsId": "zerphis-serape-runemastered-torment-jacket",
+      "type": "UniqueArmours",
+      "url": "unique-armours",
+      "name": "Zerphi's Serape",
+      "baseType": "Runemastered Torment Jacket"
+    },
+    {
+      "detailsId": "cradle-of-blood-anemic-flask",
+      "type": "UniqueFlasks",
+      "url": "unique-flasks",
+      "name": "Cradle of Blood",
+      "baseType": "Anemic Flask"
+    },
+    {
+      "detailsId": "pale-sovereigns-demand-diamond",
+      "type": "UniqueJewels",
+      "url": "unique-jewels",
+      "name": "Pale Sovereign's Demand",
+      "baseType": "Diamond"
+    }
+  ]
+}

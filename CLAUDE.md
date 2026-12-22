@@ -10,6 +10,7 @@ Sidekick's own conventions are in `AGENTS.md` and apply here too.
 
 - `src/Sidekick.*`: Sidekick's projects, see `AGENTS.md`. Change them only through the seams listed below.
 - `src/Sidekick.Modules.Exellion.*`: one project per Exellion feature, each with its own `StartupExtensions.cs`, pages and localization.
+- `src/Sidekick.Modules.Exellion.NinjaPrices`: links the Path of Exile 2 items Sidekick's data leaves without a poe.ninja price, see the poe.ninja gotcha below.
 - `src/Sidekick.Modules.Exellion.Overlay`: the Avalonia windows Exellion shows over the game (the loot toast and the price tags), so the feature projects stay free of Avalonia. Only the desktop app references it.
 - `tests/Sidekick.Modules.Exellion.*.Tests`: their tests.
 - `tests/Sidekick.Modules.Exellion.Testing`: helpers the Exellion test projects share (`ComponentTestContext`, `ManualTimeProvider`, `Query`, `ReadableText`, `TemporaryFolder`).
@@ -22,12 +23,14 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 - `LICENSE`: the fork's copyright line.
 - `Sidekick.slnx`: the Exellion projects and their tests.
 - `src/Sidekick.Web/ServerAppHost.cs`: one `AddSidekickExellion...()` call per Exellion module, after the upstream modules.
-- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard, price tags).
+- `src/Sidekick.Web/Sidekick.Web.csproj`: a reference to each Exellion module no upstream project already references (map runs, dashboard, price tags, ninja prices).
 - `src/Sidekick.Modules.Items/Sidekick.Modules.Items.csproj`: references to the upgrade check and map runs modules.
 - `src/Sidekick.Modules.Items/ItemOverlay.razor`: the upgrade check tab and its result in the price check overlay, `<WaystoneCapture/>`, which remembers a price checked waystone for the next map run, `<TabletCapture/>`, which does the same for tablets, and `<MarkedModifiers/>` in the area tab, which lets the player mark waystone and tablet modifiers deadly, warning or good.
 - `src/Sidekick.Common.Ui/Menu/SidekickSettingsMenu.razor`: the links to the upgrade check, map runs and price tags settings. Plain English text, since Sidekick's shared strings would need upstream translations.
 - `src/Sidekick.Avalonia/App.axaml.cs`: the "Map run dashboard" tray item, which opens `/dashboard` in the default browser (plain English text, like the settings links), and the `AddSidekickExellionOverlay` call.
 - `src/Sidekick.Avalonia/Sidekick.Avalonia.csproj`: a reference to the overlay project.
+- `src/Sidekick.Apis.PoeNinja/Stash/NinjaStash.cs`, `Stash/Models/ApiStashLine.cs`, `Stash/Models/ApiStashOverview.cs`: read Path of Exile 2's stash prices from `primaryValue` and the overview's rates, since poe.ninja stopped sending `chaosValue`, `divineValue` and `exaltedValue` for Path of Exile 2 and every unique priced at 0.
+- `src/Sidekick.Apis.PoeNinja/Stash/NinjaStashProvider.cs`: a normal, magic or rare tablet picks the precursor tablet entry of its rarity, which the base type filter never matched.
 - `src/Sidekick.Common.Platform/Input/InputProvider.cs`: mouse side buttons (`Mouse4`, `Mouse5`, with modifiers) as hotkeys. `OnMousePressed` hands them to `OnKeybindPressed`, the keyboard path's second half split off, so they run hotkeys and record in the settings like keys. `OnMousePressed` is internal for `MouseButtonKeybindTests`.
 
 ## Rules of the game
@@ -48,6 +51,7 @@ Sidekick's own hotkeys that send more keys (chat commands, Find items, regex hot
 - Exellion's run history is `%APPDATA%\exellion\apt-data\map-runs.ndjson`. The port reads and writes that same file in the same `MapRun` shape, so history keeps working and both apps can run side by side during the port. `MapRunStore` rereads what Exellion appended before every write, so a waystone or loot Exellion added survives. Serialization must stay byte-identical to Exellion's `JSON.stringify` (property order, relaxed escaping); `RecordingARealLogTests` checks this against a run Exellion's own recorder produced.
 - Tablets are not part of Exellion's `MapRun`, and Exellion rebuilds a run from only the fields it knows, so it would wipe them. They live in `map-run-tablets.ndjson` next to the run history, keyed by run id, which only Sidekick writes. `MapRun.Tablets` is `[JsonIgnore]`; `MapRunStore` reads and writes that file.
 - The game only reveals where Client.txt is while it runs (`IProcessProvider.ClientLogPath`, which lists every process, so `ClientLogFollower` asks every 15 seconds). The follower saves the last path in `Exellion_ClientLogPath` so an import works with the game closed. It starts at the end of the log, like Exellion; past runs come in only through Import on the map runs settings page.
+- Sidekick prices from its data files: an item prices only when its item definition links to a poe.ninja entry. Upstream's data misses some (the whole Forgemarks overview, new uniques, all relics and unique tablets), so `NinjaLinkFiller` links them at startup by trade name and base type, with the entries the data lacks in `ninja-items.json`. `RealDataTests` fails when an upstream data update leaves a new entry unlinked. Sanguar Oil, Sanguar Resin, Sanguar Thread and the Runemastered Thunderstep have no item definition in the data yet, so they can't price until an upstream sync brings upstream's data of 19 December 2026; remove them from `RealDataTests` then.
 - Warnings are errors (`Directory.Build.props`). Package versions live only in `Directory.Packages.props`.
 - Every upstream `.resx` needs `fr` and `ko` translations, the localization generator checks it. Exellion projects set `<LocalizationCultures></LocalizationCultures>` in their `.csproj` and ship English only.
 - Exellion settings use their own keys (`UpgradeCheckSettingKeys` and the like, prefixed `Exellion_`), never new entries in upstream `SettingKeys.cs`.

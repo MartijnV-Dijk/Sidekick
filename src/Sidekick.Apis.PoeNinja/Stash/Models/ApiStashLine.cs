@@ -11,6 +11,7 @@ public class ApiStashLine
     public decimal ChaosValue { get; set; }
     public decimal DivineValue { get; set; }
     public decimal ExaltedValue { get; set; }
+    public decimal PrimaryValue { get; set; }
     public int ListingCount { get; set; }
 
     public bool? Corrupted { get; set; }

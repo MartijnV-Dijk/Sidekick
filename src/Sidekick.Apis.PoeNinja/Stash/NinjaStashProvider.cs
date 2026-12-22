@@ -84,6 +84,11 @@ public class NinjaStashProvider(
             return FilterBeastiaryMonsters(item.InvariantDefinition.NinjaStashItems);
         }
 
+        if (item.ItemClass?.Type == ItemClass.Tablet)
+        {
+            return item.InvariantDefinition.NinjaStashItems?.Where(x => x.Variant == item.Properties.Rarity.ToString()).ToList() ?? [];
+        }
+
         return FilterBaseTypes(item.InvariantDefinition.NinjaStashItems,
                                item.Properties.ItemLevel,
                                item.Properties.Influences);
