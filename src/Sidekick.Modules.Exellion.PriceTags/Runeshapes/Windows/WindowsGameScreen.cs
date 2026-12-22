@@ -87,16 +87,19 @@ public sealed class WindowsGameScreen : IGameScreen
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GdiFlush();
 
-    public ScreenImage? Capture() => Capture(GetForegroundWindow());
+    public ScreenImage? CaptureTopLeft(double widthShare, double heightShare) => CaptureTopLeft(GetForegroundWindow(), widthShare, heightShare);
 
-    internal static ScreenImage? Capture(nint window)
+    internal static ScreenImage? CaptureTopLeft(nint window, double widthShare, double heightShare)
     {
         var origin = new Point();
         if (!GetClientRect(window, out var client) || !ClientToScreen(window, ref origin)) return null;
-        if (client.Right <= 0 || client.Bottom <= 0) return null;
 
-        var pixels = CopyScreen(origin, client.Right, client.Bottom);
-        return pixels == null ? null : new ScreenImage(origin.X, origin.Y, client.Right, client.Bottom, pixels);
+        var width = Math.Min(client.Right, (int)(client.Bottom * widthShare));
+        var height = Math.Min(client.Bottom, (int)(client.Bottom * heightShare));
+        if (width <= 0 || height <= 0) return null;
+
+        var pixels = CopyScreen(origin, width, height);
+        return pixels == null ? null : new ScreenImage(origin.X, origin.Y, width, height, pixels);
     }
 
     private static byte[]? CopyScreen(Point origin, int width, int height)

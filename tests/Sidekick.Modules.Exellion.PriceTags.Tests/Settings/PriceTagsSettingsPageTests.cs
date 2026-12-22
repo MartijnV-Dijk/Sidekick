@@ -13,7 +13,7 @@ namespace Sidekick.Modules.Exellion.PriceTags.Tests.Settings;
 public class PriceTagsSettingsPageTests
 {
     [Fact]
-    public void LetsThePriceTagHotkeyBeChanged()
+    public void LetsBothHotkeysBeChanged()
     {
         using var context = new ComponentTestContext();
         context.ComponentFactories.AddStub<SidekickSettingsMenu>();
@@ -24,8 +24,10 @@ public class PriceTagsSettingsPageTests
         var page = context.RenderComponent<PriceTagsSettingsPage>();
 
         Assert.Contains("Price tags", page.Query("legend").ReadableText());
-        var editor = Assert.Single(page.FindComponents<Stub<SettingKeybindEditor>>());
-        Assert.Equal(PriceTagSettingKeys.KeyPinPriceTag, editor.Instance.Parameters.Get(parameter => parameter.SettingKey));
+        string[] hotkeys = OperatingSystem.IsWindows()
+            ? [PriceTagSettingKeys.KeyPinPriceTag, PriceTagSettingKeys.KeyPriceRuneshapes]
+            : [PriceTagSettingKeys.KeyPinPriceTag];
+        Assert.Equal(hotkeys, page.FindComponents<Stub<SettingKeybindEditor>>().Select(editor => editor.Instance.Parameters.Get(parameter => parameter.SettingKey)));
         Assert.Contains("A mouse side button works too.", page.Markup);
     }
 }

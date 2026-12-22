@@ -9,12 +9,12 @@ using Path = Avalonia.Controls.Shapes.Path;
 namespace Sidekick.Modules.Exellion.Overlay.PriceTags;
 
 /// <summary>
-/// Covers the screen of the newest tag and draws every tag on it, each just above where the cursor was, like
-/// Exellion's price tags. It never takes the focus from the game and, on Windows, lets clicks through to the game.
+/// Covers the screen of the newest tag and draws every tag on it: just above where the cursor was, like Exellion's
+/// price tags, or beside the reward it belongs to. It never takes the focus from the game and, on Windows, lets clicks through to the game.
 /// </summary>
 public sealed class PriceTagWindow : Window
 {
-    private const double CursorGap = 6;
+    private const double PointGap = 6;
 
     private sealed record TierStyle(IBrush Background, IBrush Foreground, IBrush? Ring);
 
@@ -66,13 +66,20 @@ public sealed class PriceTagWindow : Window
         {
             var label = Label(ranked);
             label.Measure(Size.Infinity);
-            Canvas.SetLeft(label, (ranked.Tag.X - bounds.X) / scaling - label.DesiredSize.Width / 2);
-            Canvas.SetTop(label, (ranked.Tag.Y - bounds.Y) / scaling - CursorGap - label.DesiredSize.Height);
+            var position = LabelPosition(ranked.Tag.Placement, new Point((ranked.Tag.X - bounds.X) / scaling, (ranked.Tag.Y - bounds.Y) / scaling), label.DesiredSize);
+            Canvas.SetLeft(label, position.X);
+            Canvas.SetTop(label, position.Y);
             canvas.Children.Add(label);
         }
 
         if (!IsVisible) Show();
     }
+
+    private static Point LabelPosition(PriceTagPlacement placement, Point point, Size label) => placement switch
+    {
+        PriceTagPlacement.RightOfPoint => new Point(point.X + PointGap, point.Y - label.Height / 2),
+        _ => new Point(point.X - label.Width / 2, point.Y - PointGap - label.Height),
+    };
 
     private static Border Label(RankedPriceTag ranked)
     {

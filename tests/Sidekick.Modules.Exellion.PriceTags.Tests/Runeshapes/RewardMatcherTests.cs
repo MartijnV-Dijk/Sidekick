@@ -1,5 +1,3 @@
-using System.Text.Json;
-using Sidekick.Game.ItemDefinitions;
 using Sidekick.Modules.Exellion.PriceTags.Runeshapes;
 using Xunit;
 
@@ -10,16 +8,7 @@ namespace Sidekick.Modules.Exellion.PriceTags.Tests.Runeshapes;
 /// </summary>
 public class RewardMatcherTests
 {
-    private static readonly RewardMatcher Matcher = new(ReadDefinitions());
-
-    private static List<ItemDefinition> ReadDefinitions()
-    {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (!File.Exists(Path.Combine(folder.FullName, "Sidekick.slnx"))) folder = folder.Parent!;
-
-        using var stream = File.OpenRead(Path.Combine(folder.FullName, "data", "poe2", "en", "items.json"));
-        return JsonSerializer.Deserialize<List<ItemDefinition>>(stream, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-    }
+    private static readonly RewardMatcher Matcher = new(RealItems.Read());
 
     [Theory]
     [InlineData("Exalted Orb")]

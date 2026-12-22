@@ -35,16 +35,18 @@ Every upstream merge can conflict here and nowhere else. Keep each change to a l
 
 ## Rules of the game
 
-GGG allows overlays that only read and display. Every Exellion feature keeps to this:
+GGG allows overlays that only read and display. Every Exellion feature keeps to this, with one exception below:
 
 - One game action per key press: an Exellion hotkey sends exactly one Ctrl+C to the game, nothing more.
 - Read the clipboard and `Client.txt`, nothing else from the game: no screen reading, no memory reading, no automatic hovering.
+- The one exception to no screen reading, decided by the user: the hotkey that prices the expedition's Runeshape Combinations window (`Runeshapes/` in the price tags project), since the game copies nothing there. Each press takes one picture of the part of the focused game window where that window opens, and prices nothing unless its title is there. Pictures stay in memory, never saved or sent. It sends no key or click to the game and moves no mouse. GGG has not said it allows this, so don't claim it does, and don't widen it to another window or to capturing without a key press.
 - poe.ninja about once an hour per overview, with an identifying User-Agent. Sidekick's poe.ninja client already caches each overview for an hour and sends `Sidekick`; reuse it rather than adding a second client.
 
 Sidekick's own hotkeys that send more keys (chat commands, Find items, regex hotkeys, Ctrl+wheel stash tabs, the screenshot mouse wiggle) stay as upstream has them. The user decided this; don't turn them off or copy their pattern into Exellion features.
 
 ## Gotchas
 
+- The Runeshape Combinations reader uses Windows' own text recognition through interfaces declared by hand in `WinRt.cs`, because a project that targets Windows can't be referenced by Sidekick's `net10.0` app. It needs a Windows language with text recognition installed and the game in English. `runeshape-combinations.png` in the price tags tests is a real window at 3440 x 1440; the tests that read it skip themselves where Windows can't recognize text. Crop any new example to the window itself, the repository is public.
 - `gh` in a fork targets the parent repo by default. Always pass `--repo MartijnV-Dijk/Sidekick` to `gh pr create` and `gh issue`, or a PR lands on Sidekick-Poe.
 - The updater (Velopack, `Sidekick.Modules.Updater/AutoUpdater.cs`) and `.github/workflows/release.yml` still point at Sidekick-Poe's releases. Repoint both before any release (issue #10), or installs update into upstream Sidekick.
 - Same name, same data: settings and the database live in `%APPDATA%\sidekick`, shared with any real Sidekick install on the same PC.

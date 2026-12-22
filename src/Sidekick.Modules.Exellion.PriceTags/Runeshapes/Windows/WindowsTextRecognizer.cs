@@ -1,4 +1,5 @@
 using System.Runtime.Versioning;
+using Microsoft.Extensions.Logging;
 using Sidekick.Common.Platform;
 
 namespace Sidekick.Modules.Exellion.PriceTags.Runeshapes.Windows;
@@ -7,24 +8,34 @@ namespace Sidekick.Modules.Exellion.PriceTags.Runeshapes.Windows;
 /// Reads text with the recognizer built into Windows, which runs on the PC itself and sends nothing anywhere.
 /// </summary>
 [SupportedOSPlatform(PlatformNames.Windows)]
-public sealed class WindowsTextRecognizer : ITextRecognizer
+public sealed class WindowsTextRecognizer(ILogger<WindowsTextRecognizer> logger) : ITextRecognizer
 {
     private const int Bgra8 = 87;
 
     private static readonly TimeSpan StatusInterval = TimeSpan.FromMilliseconds(10);
 
-    public async Task<IReadOnlyList<IReadOnlyList<RecognizedWord>>> ReadLinesAsync(ScreenImage image)
+    public async Task<IReadOnlyList<RecognizedWord>> ReadWordsAsync(ScreenImage image)
     {
-        var engine = WinRt.ActivationFactory<WinRt.IOcrEngineStatics>("Windows.Media.Ocr.OcrEngine").TryCreateFromUserProfileLanguages();
-        if (engine == null) return [];
+        var engine = CreateEngine();
+        if (engine == null)
+        {
+            logger.LogWarning("[RuneshapePrices] Windows can't recognize text in any of the languages set up on this PC.");
+            return [];
+        }
 
         var operation = engine.RecognizeAsync(SoftwareBitmap(image));
         var progress = (WinRt.IAsyncInfo)operation;
         while (progress.GetStatus() == WinRt.AsyncStatus.Started) await Task.Delay(StatusInterval);
 
         var lines = operation.GetResults().GetLines();
-        return Enumerable.Range(0, (int)lines.GetSize()).Select(index => Words(lines.GetAt((uint)index))).ToList();
+        return Enumerable.Range(0, (int)lines.GetSize()).SelectMany(index => Words(lines.GetAt((uint)index))).ToList();
     }
+
+    /// <summary>
+    /// Null when no language of the Windows user has text recognition installed.
+    /// </summary>
+    internal static WinRt.IOcrEngine? CreateEngine() =>
+        WinRt.ActivationFactory<WinRt.IOcrEngineStatics>("Windows.Media.Ocr.OcrEngine").TryCreateFromUserProfileLanguages();
 
     private static object SoftwareBitmap(ScreenImage image)
     {
@@ -34,10 +45,10 @@ public sealed class WindowsTextRecognizer : ITextRecognizer
             .CreateCopyFromBuffer(buffer, Bgra8, image.Width, image.Height);
     }
 
-    private static List<RecognizedWord> Words(WinRt.IOcrLine line)
+    private static IEnumerable<RecognizedWord> Words(WinRt.IOcrLine line)
     {
         var words = line.GetWords();
-        return Enumerable.Range(0, (int)words.GetSize()).Select(index => Word(words.GetAt((uint)index))).ToList();
+        return Enumerable.Range(0, (int)words.GetSize()).Select(index => Word(words.GetAt((uint)index)));
     }
 
     private static RecognizedWord Word(WinRt.IOcrWord word)
