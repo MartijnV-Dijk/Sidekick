@@ -21,9 +21,10 @@ public sealed class PriceTagPinner(
     {
         if (item == null) return;
 
-        var loot = LootReader.FromItem(item, await pricer.PriceAsync(item), addedAt: 0);
+        var price = await pricer.PriceAsync(item);
+        var loot = LootReader.FromItem(item, price, addedAt: 0);
         double? divines = loot.DivineValue == null ? null : loot.TotalDivines();
-        var text = divines == null ? resources.No_Price : PriceTagText.Format(divines.Value, loot.Currency);
+        var text = divines == null ? resources.No_Price : PriceTagText.Format(divines.Value, price);
         board.Pin(new PriceTag(x, y, loot.Name, divines, text));
     }
 }

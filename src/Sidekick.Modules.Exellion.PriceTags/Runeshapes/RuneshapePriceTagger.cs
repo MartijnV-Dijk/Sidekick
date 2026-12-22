@@ -79,7 +79,7 @@ public sealed class RuneshapePriceTagger(
         var item = new Item(GameType.Poe2, new OriginalText(definition.Name)) { Type = definition.Name, Definition = definition, InvariantDefinition = definition };
         var price = await pricer.PriceAsync(item);
         var divines = price.DivineValue * reward.Count;
-        var text = divines == null ? resources.No_Price : PriceTagText.Format(divines.Value, price.Currency);
+        var text = divines == null ? resources.No_Price : PriceTagText.Format(divines.Value, price);
         return new PriceTag(positionX, positionY, definition.Name, divines, text, PriceTagPlacement.RightOfPoint);
     }
 }

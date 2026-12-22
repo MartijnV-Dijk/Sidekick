@@ -39,7 +39,7 @@ internal sealed class RuneshapeTaggerSetup : IDisposable
         Screen.Setup(screen => screen.CaptureTopLeft(It.IsAny<double>(), It.IsAny<double>())).Returns(picture);
 
     public void Prices(string name, double divines) =>
-        Pricer.Setup(pricer => pricer.PriceAsync(It.Is<Item>(item => item.InvariantDefinition!.Name == name))).ReturnsAsync(new LootPrice(divines, new LootCurrency("c", 100)));
+        Pricer.Setup(pricer => pricer.PriceAsync(It.Is<Item>(item => item.InvariantDefinition!.Name == name))).ReturnsAsync(new LootPrice(divines, new LootCurrency("c", 100), new LootCurrency("ex", 1000)));
 
     public void Dispose() => Board.Dispose();
 }

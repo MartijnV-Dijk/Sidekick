@@ -40,6 +40,17 @@ public sealed class RuneshapePriceTaggerTests : IDisposable
         Assert.Equal([new PriceTag(830, 350, "Exalted Orb", 1.5, "1.50\u00a0div", PriceTagPlacement.RightOfPoint)], setup.Board.Tags);
     }
 
+    [Fact]
+    public async Task ShowsACheapRewardInExalted()
+    {
+        setup.Prices("Storm Rune", 0.002);
+        Reads(("2x", "Storm Rune", 580));
+
+        await setup.Tagger.PinAsync();
+
+        Assert.Equal("4.0\u00a0ex", Assert.Single(setup.Board.Tags).Text);
+    }
+
     [Theory]
     [InlineData("1x", "Stome Rune")]
     [InlineData("0x", "Exalted Orb")]
