@@ -54,6 +54,16 @@ public sealed class PriceTagPinnerTests : IDisposable
     }
 
     [Fact]
+    public async Task PinsACheapItemInExalted()
+    {
+        pricer.Setup(x => x.PriceAsync(ExaltedStack)).ReturnsAsync(new LootPrice(0.0001, Chaos, new LootCurrency("ex", 3000)));
+
+        await pinner.PinAsync(ExaltedStack, 640, 360);
+
+        Assert.Equal("3.0\u00a0ex", Assert.Single(board.Tags).Text);
+    }
+
+    [Fact]
     public async Task PinsUnpricedItemsToo()
     {
         pricer.Setup(x => x.PriceAsync(ExaltedStack)).ReturnsAsync(new LootPrice(null, Chaos));
