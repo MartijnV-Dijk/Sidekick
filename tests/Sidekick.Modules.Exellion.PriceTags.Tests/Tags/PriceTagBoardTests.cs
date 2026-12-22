@@ -47,6 +47,38 @@ public sealed class PriceTagBoardTests : IDisposable
     }
 
     [Fact]
+    public void PinsCloseRowsTogetherInPlaceOfTheOldTags()
+    {
+        board.Pin(Tag(500));
+
+        board.PinAll([Tag(100), Tag(110)]);
+
+        Assert.Equal([100, 110], board.Tags.Select(tag => tag.X));
+        Assert.Equal(board.Tags, changes[^1]);
+    }
+
+    [Fact]
+    public void ClearsWhenNoTagsArePinnedTogether()
+    {
+        board.Pin(Tag(100));
+
+        board.PinAll([]);
+
+        Assert.Empty(board.Tags);
+        Assert.Empty(changes[^1]);
+    }
+
+    [Fact]
+    public void ClearsTagsPinnedTogetherAfterFiveQuietMinutes()
+    {
+        board.PinAll([Tag(100), Tag(110)]);
+
+        clock.Advance(TimeSpan.FromMinutes(5));
+
+        Assert.Empty(board.Tags);
+    }
+
+    [Fact]
     public void ClearsEveryTag()
     {
         board.Pin(Tag(100));

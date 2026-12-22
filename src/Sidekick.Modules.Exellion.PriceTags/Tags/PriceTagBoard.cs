@@ -37,12 +37,23 @@ public sealed class PriceTagBoard(
         return Task.CompletedTask;
     }
 
-    public void Pin(PriceTag tag)
+    public void Pin(PriceTag tag) => Show(tags => [.. tags.Where(existing => !IsSameItem(existing, tag)), tag]);
+
+    /// <summary>
+    /// Shows these tags and drops every other one. Tags pinned together never replace each other, however close.
+    /// </summary>
+    public void PinAll(IReadOnlyList<PriceTag> tags)
+    {
+        if (tags.Count == 0) Clear();
+        else Show(_ => tags);
+    }
+
+    private void Show(Func<IReadOnlyList<PriceTag>, IReadOnlyList<PriceTag>> update)
     {
         IReadOnlyList<PriceTag> pinned;
         lock (gate)
         {
-            pinned = [.. Tags.Where(existing => !IsSameItem(existing, tag)), tag];
+            pinned = update(Tags);
             Tags = pinned;
             idleTimer?.Dispose();
             idleTimer = timeProvider.CreateTimer(_ => Clear(), null, ClearWhenIdleAfter, Timeout.InfiniteTimeSpan);
